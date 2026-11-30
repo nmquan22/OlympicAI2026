@@ -1,0 +1,38 @@
+{
+  "task": "lost-interpreter",
+  "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+  "run_ids": [
+    11,
+    12
+  ],
+  "completed": [
+    {
+      "run_id": "R11",
+      "metric": {
+        "metric": "MAE",
+        "value": 15.120789527893066,
+        "direction": "minimize",
+        "samples": 3000,
+        "split": "fixed_train_holdout_15pct"
+      },
+      "elapsed_seconds": 94.86867308616638,
+      "output": "lost-interpreter/R11"
+    },
+    {
+      "run_id": "R12",
+      "metric": {
+        "metric": "MAE",
+        "value": 14.631564140319824,
+        "direction": "minimize",
+        "samples": 3000,
+        "split": "fixed_train_holdout_15pct"
+      },
+      "elapsed_seconds": 103.237309217453,
+      "output": "lost-interpreter/R12"
+    }
+  ],
+  "source_sha256": {
+    "common.py": "5b12a3027eea264ea4f906b6a5aed336f8c33c737c1d4d855972230b9cccd113",
+    "lost_interpreter.py": "73233330b2aa6e72c0cac720c5f11e936ae95d5ea52b42b41f0e610ae79bbf31"
+  }
+}

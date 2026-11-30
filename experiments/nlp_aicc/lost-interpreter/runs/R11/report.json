@@ -31,7 +31,6 @@
   },
   "status": "completed",
   "elapsed_seconds": 94.8181700706482,
-  "peak_gpu_memory_mb": 121.416015625,
   "validation": {
     "metric": "MAE",
     "value": 15.120789527893066,
@@ -42,9 +41,158 @@
   "submission_checks": {
     "ids_unique": true,
     "schema_valid": true,
-    "row_count": 5000
+    "row_count": 5000,
+    "ids_match": true,
+    "finite": true
   },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32229840542588917,
+      "validation_mae": 31.965818405151367
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.21892523972835756,
+      "validation_mae": 23.06322479248047
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.16581315628455995,
+      "validation_mae": 18.37706184387207
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.14719062166890703,
+      "validation_mae": 18.367900848388672
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.13810886963641733,
+      "validation_mae": 16.9396915435791
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.13313756247324154,
+      "validation_mae": 17.658233642578125
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.12412806993868566,
+      "validation_mae": 16.6654109954834
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.12383049905748296,
+      "validation_mae": 16.779682159423828
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.11339338186820198,
+      "validation_mae": 16.80569839477539
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.11683854197425053,
+      "validation_mae": 17.96306610107422
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1107870979808775,
+      "validation_mae": 16.601154327392578
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.10169581797226031,
+      "validation_mae": 17.644607543945312
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.10079928455328134,
+      "validation_mae": 17.119726181030273
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0995956225306692,
+      "validation_mae": 16.585134506225586
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.09158668312755294,
+      "validation_mae": 16.9355525970459
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0902118418169649,
+      "validation_mae": 15.790791511535645
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.08876406012060947,
+      "validation_mae": 16.38282585144043
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.08505987389979505,
+      "validation_mae": 15.120789527893066
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0822471574340996,
+      "validation_mae": 15.839073181152344
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.07927231270735874,
+      "validation_mae": 16.364124298095703
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.07921210400536097,
+      "validation_mae": 16.368915557861328
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.07662095906759116,
+      "validation_mae": 15.840609550476074
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.0749984696311386,
+      "validation_mae": 16.02760887145996
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.07439846971205302,
+      "validation_mae": 16.604528427124023
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.06998303826702268,
+      "validation_mae": 16.963298797607422
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.06743425483766355,
+      "validation_mae": 15.573773384094238
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.06356721322395299,
+      "validation_mae": 15.399510383605957
+    }
+  ],
+  "peak_gpu_memory_mb": 121.416015625,
+  "artifacts": {
+    "tokenizer": "tokenizer.json",
+    "pretrained_weights": false,
+    "train_sha256": "1486f0a20fb309dc3c81122d64c5544d9bfc26e954d8b38e3bfaa0c4b5ed4cf0",
+    "test_sha256": "5105ce3f47740930f5dc3b98afa05bd4392b3437fc0e515299c7b1964dd3725e"
+  },
+  "limitations": [
+    "Single fixed holdout. Results depend on optimization budget.",
+    "The official source uses a different split; its MAE is not a paired comparison."
+  ],
   "leaderboard_public": null,
-  "leaderboard_private": null,
-  "capture_note": "Measured summary fields read from rendered Kaggle output; not a complete exported notebook/stdout."
+  "leaderboard_private": null
 }

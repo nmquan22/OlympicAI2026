@@ -1,39 +1,41 @@
 {
   "moment-match": {
-    "run_id": "R12",
-    "selection_criterion": "highest_provided_validation_accuracy; advantage_small_unconfirmed_on_test",
+    "run_id": "R13",
+    "selection_criterion": "highest_provided_validation_accuracy_single_seed_small_gain_unconfirmed",
     "validation": {
       "metric": "accuracy",
-      "value": 0.6940509915014165,
+      "value": 0.6949952785646837,
       "direction": "maximize",
       "samples": 1059,
       "split": "provided_validation"
     },
-    "public_score": 0.6456,
-    "private_score": 0.6253,
-    "source_commit": "84e9a9efaa6346578162fa12915a8368f18e6485",
-    "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments?scriptVersionId=374734057",
-    "notebook_version": 11,
-    "script_version_id": 374734057,
-    "output_file": "moment-match/R12/submission.csv"
+    "public_score": null,
+    "private_score": null,
+    "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+    "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments?scriptVersionId=376369603",
+    "notebook_version": 12,
+    "script_version_id": 376369603,
+    "output_file": "moment-match/R13/submission.csv",
+    "submission_status": "not_submitted"
   },
   "lost-interpreter": {
-    "run_id": "R08",
-    "selection_criterion": "lowest_fixed_holdout_MAE",
+    "run_id": "R12",
+    "selection_criterion": "lowest_fixed_holdout_MAE_single_seed_unconfirmed_on_test",
     "validation": {
       "metric": "MAE",
-      "value": 15.30885124206543,
+      "value": 14.631564140319824,
       "direction": "minimize",
       "samples": 3000,
       "split": "fixed_train_holdout_15pct"
     },
-    "public_score": 14.1608,
-    "private_score": 16.792,
-    "source_commit": "d062d09407e3449cd49c95fcada87f1b13b49ac7",
-    "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments?scriptVersionId=374710361",
-    "notebook_version": 7,
-    "script_version_id": 374710361,
-    "output_file": "lost-interpreter/R08/submission.csv"
+    "public_score": null,
+    "private_score": null,
+    "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+    "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments?scriptVersionId=376369828",
+    "notebook_version": 9,
+    "script_version_id": 376369828,
+    "output_file": "lost-interpreter/R12/submission.csv",
+    "submission_status": "not_submitted"
   },
   "word-lookups": {
     "run_id": "R08",

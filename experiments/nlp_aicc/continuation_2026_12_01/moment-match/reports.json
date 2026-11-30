@@ -1,0 +1,330 @@
+[
+  {
+    "task": "moment-match",
+    "run_id": "R13",
+    "config": {
+      "idea": "R04 plus label smoothing to test early overconfidence",
+      "vocab": 2048,
+      "token_layers": 0,
+      "event_context": false,
+      "soft": true,
+      "temperature": 0.2,
+      "idf": true,
+      "center": false,
+      "label_smoothing": 0.1,
+      "epochs": 30,
+      "budget_seconds": 240,
+      "batch_size": 48
+    },
+    "seed": 42,
+    "device": "Tesla T4",
+    "gpu_count": 2,
+    "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3"
+    },
+    "status": "completed",
+    "elapsed_seconds": 62.41114783287048,
+    "validation": {
+      "metric": "accuracy",
+      "value": 0.6949952785646837,
+      "direction": "maximize",
+      "samples": 1059,
+      "split": "provided_validation"
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 1970,
+      "labels_valid": true
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1319442255552425,
+        "validation_accuracy": 0.6373937677053825
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.986490305911663,
+        "validation_accuracy": 0.6685552407932012
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.9066992632178373,
+        "validation_accuracy": 0.6949952785646837
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.8529047910557237,
+        "validation_accuracy": 0.6931067044381491
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.8133937680444052,
+        "validation_accuracy": 0.6893295561850803
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.7789288659428442,
+        "validation_accuracy": 0.6732766761095373
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.7500549981760424,
+        "validation_accuracy": 0.6628895184135978
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.7256966740586037,
+        "validation_accuracy": 0.6553352219074599
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.7050242288168087,
+        "validation_accuracy": 0.6496694995278565
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.6876123356264691,
+        "validation_accuracy": 0.6496694995278565
+      }
+    ],
+    "peak_gpu_memory_mb": 211.65283203125,
+    "artifacts": {
+      "tokenizer": "tokenizer.json",
+      "weights": "provided_fastText_only",
+      "word_feature_view": false,
+      "source_sha256": null
+    },
+    "limitations": [
+      "BPE vocabulary trained on train text only; supplied fastText initializes its vectors.",
+      "Reference architecture is adapted, not claimed to reproduce its 0.7243 result."
+    ],
+    "leaderboard_public": null,
+    "leaderboard_private": null
+  },
+  {
+    "task": "moment-match",
+    "run_id": "R14",
+    "config": {
+      "idea": "R04 plus bidirectional KL dropout consistency (R-Drop)",
+      "vocab": 2048,
+      "token_layers": 0,
+      "event_context": false,
+      "soft": true,
+      "temperature": 0.2,
+      "idf": true,
+      "center": false,
+      "rdrop_alpha": 1.0,
+      "epochs": 30,
+      "budget_seconds": 240,
+      "batch_size": 48
+    },
+    "seed": 42,
+    "device": "Tesla T4",
+    "gpu_count": 2,
+    "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3"
+    },
+    "status": "completed",
+    "elapsed_seconds": 77.83565902709961,
+    "validation": {
+      "metric": "accuracy",
+      "value": 0.6883852691218131,
+      "direction": "maximize",
+      "samples": 1059,
+      "split": "provided_validation"
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 1970,
+      "labels_valid": true
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.0584542512893678,
+        "validation_accuracy": 0.6383380547686497
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.8622818819312162,
+        "validation_accuracy": 0.660056657223796
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.7395563644032146,
+        "validation_accuracy": 0.6883852691218131
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6509944224080374,
+        "validation_accuracy": 0.6836638338054769
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.5861454870811729,
+        "validation_accuracy": 0.6770538243626062
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.531499287832615,
+        "validation_accuracy": 0.667610953729934
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.48750730517298674,
+        "validation_accuracy": 0.6647780925401322
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.4458577770133351,
+        "validation_accuracy": 0.6440037771482531
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.41141837953135024,
+        "validation_accuracy": 0.6525023607176582
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.3859725666600604,
+        "validation_accuracy": 0.6458923512747875
+      }
+    ],
+    "peak_gpu_memory_mb": 320.44775390625,
+    "artifacts": {
+      "tokenizer": "tokenizer.json",
+      "weights": "provided_fastText_only",
+      "word_feature_view": false,
+      "source_sha256": null
+    },
+    "limitations": [
+      "BPE vocabulary trained on train text only; supplied fastText initializes its vectors.",
+      "Reference architecture is adapted, not claimed to reproduce its 0.7243 result."
+    ],
+    "leaderboard_public": null,
+    "leaderboard_private": null
+  },
+  {
+    "task": "moment-match",
+    "run_id": "R15",
+    "config": {
+      "idea": "R12 Soft-DTW with label smoothing to test complementary regularization",
+      "vocab": 2048,
+      "token_layers": 0,
+      "event_context": false,
+      "soft": true,
+      "temperature": 0.2,
+      "idf": true,
+      "center": false,
+      "soft_dtw": true,
+      "label_smoothing": 0.1,
+      "epochs": 30,
+      "budget_seconds": 240,
+      "batch_size": 48
+    },
+    "seed": 42,
+    "device": "Tesla T4",
+    "gpu_count": 2,
+    "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3"
+    },
+    "status": "completed",
+    "elapsed_seconds": 91.60458517074585,
+    "validation": {
+      "metric": "accuracy",
+      "value": 0.6912181303116147,
+      "direction": "maximize",
+      "samples": 1059,
+      "split": "provided_validation"
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 1970,
+      "labels_valid": true
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1290776743445285,
+        "validation_accuracy": 0.6421152030217187
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.9857039520906847,
+        "validation_accuracy": 0.6647780925401322
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.9066520751908768,
+        "validation_accuracy": 0.6912181303116147
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.8531985668248908,
+        "validation_accuracy": 0.6902738432483475
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.8138717382453209,
+        "validation_accuracy": 0.6827195467422096
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.7783709914185281,
+        "validation_accuracy": 0.667610953729934
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.7493156008942182,
+        "validation_accuracy": 0.6610009442870632
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.7245916604995728,
+        "validation_accuracy": 0.6506137865911237
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.7040614774060804,
+        "validation_accuracy": 0.6411709159584513
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.6867232882699301,
+        "validation_accuracy": 0.6449480642115203
+      }
+    ],
+    "peak_gpu_memory_mb": 211.87109375,
+    "artifacts": {
+      "tokenizer": "tokenizer.json",
+      "weights": "provided_fastText_only",
+      "word_feature_view": false,
+      "source_sha256": null
+    },
+    "limitations": [
+      "BPE vocabulary trained on train text only; supplied fastText initializes its vectors.",
+      "Reference architecture is adapted, not claimed to reproduce its 0.7243 result."
+    ],
+    "leaderboard_public": null,
+    "leaderboard_private": null
+  }
+]

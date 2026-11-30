@@ -28,7 +28,6 @@
   },
   "status": "completed",
   "elapsed_seconds": 62.41114783287048,
-  "peak_gpu_memory_mb": 211.65283203125,
   "validation": {
     "metric": "accuracy",
     "value": 0.6949952785646837,
@@ -39,9 +38,72 @@
   "submission_checks": {
     "ids_unique": true,
     "schema_valid": true,
-    "row_count": 1970
+    "row_count": 1970,
+    "labels_valid": true
   },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1319442255552425,
+      "validation_accuracy": 0.6373937677053825
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.986490305911663,
+      "validation_accuracy": 0.6685552407932012
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9066992632178373,
+      "validation_accuracy": 0.6949952785646837
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8529047910557237,
+      "validation_accuracy": 0.6931067044381491
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.8133937680444052,
+      "validation_accuracy": 0.6893295561850803
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.7789288659428442,
+      "validation_accuracy": 0.6732766761095373
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.7500549981760424,
+      "validation_accuracy": 0.6628895184135978
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.7256966740586037,
+      "validation_accuracy": 0.6553352219074599
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.7050242288168087,
+      "validation_accuracy": 0.6496694995278565
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6876123356264691,
+      "validation_accuracy": 0.6496694995278565
+    }
+  ],
+  "peak_gpu_memory_mb": 211.65283203125,
+  "artifacts": {
+    "tokenizer": "tokenizer.json",
+    "weights": "provided_fastText_only",
+    "word_feature_view": false,
+    "source_sha256": null
+  },
+  "limitations": [
+    "BPE vocabulary trained on train text only; supplied fastText initializes its vectors.",
+    "Reference architecture is adapted, not claimed to reproduce its 0.7243 result."
+  ],
   "leaderboard_public": null,
-  "leaderboard_private": null,
-  "capture_note": "Measured summary fields read from rendered Kaggle output; not a complete exported notebook/stdout."
+  "leaderboard_private": null
 }

@@ -3,6 +3,12 @@
   "version": 9,
   "script_version_id": 376369828,
   "status": "completed",
-  "evidence_method": "observed_rendered_kaggle_output",
-  "full_notebook_export_available": false
+  "evidence_method": "downloaded_executed_notebook_stdout",
+  "full_notebook_export_available": true,
+  "notebook_contains_batch_runs": [
+    "R11",
+    "R12"
+  ],
+  "notebook_sha256": "a116b87abe418e2b335b2255fb9bf3aa64ba9b07af31a753672e00ed0addcc8a",
+  "architecture_canaries_passed": true
 }

@@ -1,7 +1,9 @@
-# R13 · Label smoothing trên late interaction
+# R13 · Label smoothing
 
-Validation accuracy **0.694995**, tốt hơn R04 **0.691218** đúng **4/1059 mẫu**. T4 62.41s, peak 211.65MiB; submission 1970 dòng hợp lệ. Chỉ thêm smoothing 0.1, giữ architecture/split/seed. Best epoch 3; epoch 10 còn 0.649669, nên overfit chưa hết.
+BPE train-only + fastText do đề cấp → IDF late interaction → CNN → bốn logits. Chỉ thêm label smoothing 0.1 vào CE so R04; architecture, split và seed giữ nguyên. Validation **0.694995 (736/1059)** so R04 **0.691218 (732/1059)**: +4 mẫu. Best epoch 3; epoch 10 còn 0.649669. Code 62.41s, peak 211.65MiB; submission 1970 dòng hợp lệ.
 
-Ba nhóm cần phân tích tiếp: đồng nghĩa noun/action không khớp; nhiều candidate cùng vật thể khác thứ tự; dự đoán sai tự tin cao. Nhóm lỗi này quan sát ở output/reference trước, chưa có thống kê phân nhóm đầy đủ cho R13. Kết luận: có tín hiệu nhỏ, chưa đủ gọi cải thiện vững. Không dùng private để chọn cấu hình; leaderboard chưa nộp.
+Smoothing giảm mean confidence margin còn 0.4095 nhưng chưa chặn overfit. Ba nhóm lỗi quan sát trong worst examples: action/object đồng nghĩa; candidate dùng cùng vật thể nhưng thứ tự khác; mô tả giản lược/thiếu sự kiện. Đây là phân loại định tính từ tám worst cases, không phải tỷ lệ toàn validation.
 
-Bằng chứng: số được đọc từ output Kaggle thật; bản lưu này là tóm tắt các trường đo, không giả lập notebook đã execute. Xem version trong evidence.json để đọc toàn bộ log.
+Kết luận: tín hiệu nhỏ ở một seed, không đủ chứng minh cải thiện vững. Leaderboard chưa nộp; không dùng private để chọn cấu hình.
+
+Bằng chứng: notebook tải trực tiếp từ Saved Version đã successful, giữ đủ output cả batch. run.log chỉ trích đoạn của cấu hình này; report.json lấy nguyên NLP_RUN_RESULT. Các phép so sánh với R04/R08/R09/R12 dùng đối chứng lịch sử cùng split, chưa rerun nhiều seed.

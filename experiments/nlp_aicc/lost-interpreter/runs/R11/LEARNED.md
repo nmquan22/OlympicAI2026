@@ -1,7 +1,9 @@
-# R11 · Giữ trạng thái cuối của BiGRU
+# R11 · Final state bổ sung mean/max pooling
 
-BPE → packed BiGRU → concat(mean,max,final-forward,final-backward) → MLP. Giữ SmoothL1 và fixed holdout 3000 mẫu của R08. Validation MAE **15.120790**, so R08 **15.308851**, giảm **1.23%**. T4 94.82s, peak 121.42MiB; submission 5000 dòng, ID và giá trị hữu hạn đã pass.
+BPE → packed two-layer BiGRU → concat(mean,max,final-forward,final-backward) → MLP scalar. SmoothL1 và fixed 3000-sample holdout giữ như R08. MAE **15.120790**, so R08 **15.308851**, giảm **1.23%**. Best epoch 18/27; code 94.82s, peak 121.42MiB. Submission 5000 dòng, ID khớp và giá trị hữu hạn.
 
-Ba nhóm cần tách: chuỗi dài; output biên độ lớn; sai dấu kết quả. Trong worst cases R11, nhãn 994 bị đoán 115.65; nhãn -716 bị đoán +179.24. Đây là bằng chứng model vẫn chưa học arithmetic/composition ổn, không thể chỉ gọi lỗi là thiếu context. Kết luận: final state giúp nhẹ ở một seed; cần paired error/seed bổ sung trước khi khẳng định. Leaderboard chưa nộp.
+Theo số lệnh: ≤4 **6.6799 (757)**; 5–8 **16.4519 (1475)**; 9–16 **20.8842 (768)**. Tổng MAE tốt hơn R08 dù nhóm ngắn kém hơn mức 5.91 của R08; không được suy rộng rằng mọi độ dài đều tăng.
 
-Bằng chứng: số được đọc từ output Kaggle thật; bản lưu này là tóm tắt các trường đo, không giả lập notebook đã execute. Xem version trong evidence.json để đọc toàn bộ log.
+Ba nhóm lỗi: dài/composition; độ lớn kết quả; sai dấu. Worst cases gồm nhãn 994 đoán 115.65 và nhãn -716 đoán +179.24. Model chưa thực thi arithmetic ổn định. Kết luận: thêm final state giúp nhẹ ở một seed; còn lỗi số học lớn, không gọi đây là interpreter chính xác.
+
+Bằng chứng: notebook tải trực tiếp từ Saved Version đã successful, giữ đủ output cả batch. run.log chỉ trích đoạn của cấu hình này; report.json lấy nguyên NLP_RUN_RESULT. Các phép so sánh với R04/R08/R09/R12 dùng đối chứng lịch sử cùng split, chưa rerun nhiều seed.

@@ -1,0 +1,51 @@
+{
+  "task": "moment-match",
+  "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+  "run_ids": [
+    13,
+    14,
+    15
+  ],
+  "completed": [
+    {
+      "run_id": "R13",
+      "metric": {
+        "metric": "accuracy",
+        "value": 0.6949952785646837,
+        "direction": "maximize",
+        "samples": 1059,
+        "split": "provided_validation"
+      },
+      "elapsed_seconds": 62.48685169219971,
+      "output": "moment-match/R13"
+    },
+    {
+      "run_id": "R14",
+      "metric": {
+        "metric": "accuracy",
+        "value": 0.6883852691218131,
+        "direction": "maximize",
+        "samples": 1059,
+        "split": "provided_validation"
+      },
+      "elapsed_seconds": 77.86389946937561,
+      "output": "moment-match/R14"
+    },
+    {
+      "run_id": "R15",
+      "metric": {
+        "metric": "accuracy",
+        "value": 0.6912181303116147,
+        "direction": "maximize",
+        "samples": 1059,
+        "split": "provided_validation"
+      },
+      "elapsed_seconds": 91.63240647315979,
+      "output": "moment-match/R15"
+    }
+  ],
+  "source_sha256": {
+    "common.py": "5b12a3027eea264ea4f906b6a5aed336f8c33c737c1d4d855972230b9cccd113",
+    "moment_match.py": "b3cd77a63220b5c85f698d0250b81fdfcefbe2db3ba1091162dfdc97f8cc3933"
+  }
+}

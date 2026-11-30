@@ -1,5 +1,7 @@
 # Kết quả thực nghiệm NLP AICC
 
+**Cập nhật 01/12/2026: 63 cấu hình đã train, 58 submissions có điểm. Năm lượt mới hoàn tất: Lost best validation MAE14.63156; Moment best validation accuracy0.694995. Chưa có điểm Kaggle cho năm lượt mới. [Bảng so sánh, full notebook và bài học](continuation_2026_12_01/RESULTS.md). Các snapshot bên dưới giữ lại để đọc lịch sử.**
+
 **Cập nhật 28/11/2026: sáu bài đã hoàn tất 58 cấu hình và 58 submissions có điểm; Tally đủ 7/7. [Bảng kết quả và bài học Tally](tally/RESULTS.md). Các phần ghi 51/52/54/56 bên dưới là snapshot lịch sử.**
 
 Đã hoàn tất và nộp Kaggle **51 cấu hình T4 duy nhất** trên 5 bài, vượt mức tối thiểu35. Mười cấu hình mới trong năm batch được thiết kế sau khi lọc [5 paper cho mỗi bài](research_v2/README.md). [Kết quả và bài học vòng2](research_v2/RESULTS.md). Không tính config chạy lặp, lỗi cài package, canary lỗi hay retry thành một thí nghiệm mới. Audit: [AUDIT.json](AUDIT.json).

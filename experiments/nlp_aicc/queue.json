@@ -11,7 +11,7 @@
       "competition_slug": "moment-match-aicc-round-10",
       "rules_accepted": true,
       "source_notebook": "round-10/moment-match.ipynb",
-      "status": "running_experiments",
+      "status": "completed",
       "runs": [
         {
           "run_id": "R01",
@@ -376,27 +376,47 @@
           },
           "leaderboard_public": null,
           "leaderboard_private": null,
-          "report_path": "moment-match/runs/R13/report.json"
+          "report_path": "moment-match/runs/R13/report.json",
+          "script_version_id": 376369603,
+          "submission_status": "not_submitted"
         },
         {
           "run_id": "R14",
           "idea": "R04 plus bidirectional KL dropout consistency (R-Drop)",
-          "status": "submitted",
+          "status": "completed",
           "notebook_version": 12,
           "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
-          "metric": null,
+          "metric": {
+            "metric": "accuracy",
+            "value": 0.6883852691218131,
+            "direction": "maximize",
+            "samples": 1059,
+            "split": "provided_validation"
+          },
           "leaderboard_public": null,
-          "leaderboard_private": null
+          "leaderboard_private": null,
+          "script_version_id": 376369603,
+          "report_path": "moment-match/runs/R14/report.json",
+          "submission_status": "not_submitted"
         },
         {
           "run_id": "R15",
           "idea": "R12 Soft-DTW with label smoothing to test complementary regularization",
-          "status": "submitted",
+          "status": "completed",
           "notebook_version": 12,
           "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
-          "metric": null,
+          "metric": {
+            "metric": "accuracy",
+            "value": 0.6912181303116147,
+            "direction": "maximize",
+            "samples": 1059,
+            "split": "provided_validation"
+          },
           "leaderboard_public": null,
-          "leaderboard_private": null
+          "leaderboard_private": null,
+          "script_version_id": 376369603,
+          "report_path": "moment-match/runs/R15/report.json",
+          "submission_status": "not_submitted"
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments"
@@ -408,7 +428,7 @@
       "competition_slug": "lost-interpreter-aicc-round-5",
       "rules_accepted": true,
       "source_notebook": "round-5/lost-interpreter.ipynb",
-      "status": "running_experiments",
+      "status": "completed",
       "runs": [
         {
           "run_id": "R01",
@@ -715,17 +735,28 @@
           },
           "leaderboard_public": null,
           "leaderboard_private": null,
-          "report_path": "lost-interpreter/runs/R11/report.json"
+          "report_path": "lost-interpreter/runs/R11/report.json",
+          "script_version_id": 376369828,
+          "submission_status": "not_submitted"
         },
         {
           "run_id": "R12",
           "idea": "R09 typed operands with bidirectional instruction GRU and both final states",
-          "status": "submitted",
+          "status": "completed",
           "notebook_version": 9,
           "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
-          "metric": null,
+          "metric": {
+            "metric": "MAE",
+            "value": 14.631564140319824,
+            "direction": "minimize",
+            "samples": 3000,
+            "split": "fixed_train_holdout_15pct"
+          },
           "leaderboard_public": null,
-          "leaderboard_private": null
+          "leaderboard_private": null,
+          "script_version_id": 376369828,
+          "report_path": "lost-interpreter/runs/R12/report.json",
+          "submission_status": "not_submitted"
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments"
@@ -1884,10 +1915,12 @@
       900
     ]
   },
-  "phase": "controlled_continuation_2026_12_01",
-  "successful_unique_experiments": 60,
+  "phase": "continuation_trained_logged_submissions_pending",
+  "successful_unique_experiments": 63,
   "minimum_successful_experiments": 42,
   "saved_versions_observed": 32,
   "counting_note": "Completed unique model/decoder configurations counted from run records; queued jobs, retries and Saved Versions are not additional completed configurations.",
-  "saved_versions_count_note": "Unique task/version pairs referenced by queued or completed run records; failed/unrecorded versions may be absent."
+  "saved_versions_count_note": "Unique task/version pairs referenced by queued or completed run records; failed/unrecorded versions may be absent.",
+  "scored_unique_submissions": 58,
+  "current_active_runs": 0
 }

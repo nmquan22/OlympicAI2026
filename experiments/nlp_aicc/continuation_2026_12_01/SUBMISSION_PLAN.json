@@ -1,0 +1,65 @@
+{
+  "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+  "selection_policy": "Submit all five predeclared configurations for post-contest practice. Do not tune against private scores.",
+  "items": [
+    {
+      "task": "moment-match",
+      "run_id": "R13",
+      "notebook_version": 12,
+      "script_version_id": 376369603,
+      "output_file": "moment-match/R13/submission.csv",
+      "frozen_before_scoring": true,
+      "leaderboard_public": null,
+      "leaderboard_private": null
+    },
+    {
+      "task": "moment-match",
+      "run_id": "R14",
+      "notebook_version": 12,
+      "script_version_id": 376369603,
+      "output_file": "moment-match/R14/submission.csv",
+      "frozen_before_scoring": true,
+      "leaderboard_public": null,
+      "leaderboard_private": null
+    },
+    {
+      "task": "moment-match",
+      "run_id": "R15",
+      "notebook_version": 12,
+      "script_version_id": 376369603,
+      "output_file": "moment-match/R15/submission.csv",
+      "frozen_before_scoring": true,
+      "leaderboard_public": null,
+      "leaderboard_private": null
+    },
+    {
+      "task": "lost-interpreter",
+      "run_id": "R11",
+      "notebook_version": 9,
+      "script_version_id": 376369828,
+      "output_file": "lost-interpreter/R11/submission.csv",
+      "frozen_before_scoring": true,
+      "leaderboard_public": null,
+      "leaderboard_private": null
+    },
+    {
+      "task": "lost-interpreter",
+      "run_id": "R12",
+      "notebook_version": 9,
+      "script_version_id": 376369828,
+      "output_file": "lost-interpreter/R12/submission.csv",
+      "frozen_before_scoring": true,
+      "leaderboard_public": null,
+      "leaderboard_private": null
+    }
+  ],
+  "status": "awaiting_submission_authorization",
+  "approval_review": {
+    "attempted_action": "Submit Lost Interpreter R11 output to Kaggle",
+    "decision": "rejected",
+    "reason": "Training/logging authorized; competition submission not explicit in current request and may consume submission quota or publish a result.",
+    "affected_task": "lost-interpreter",
+    "affected_run": "R11",
+    "submission_executed": false
+  }
+}
