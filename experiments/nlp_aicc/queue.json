@@ -364,12 +364,19 @@
         {
           "run_id": "R13",
           "idea": "R04 plus label smoothing to test early overconfidence",
-          "status": "submitted",
+          "status": "completed",
           "notebook_version": 12,
           "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
-          "metric": null,
+          "metric": {
+            "metric": "accuracy",
+            "value": 0.6949952785646837,
+            "direction": "maximize",
+            "samples": 1059,
+            "split": "provided_validation"
+          },
           "leaderboard_public": null,
-          "leaderboard_private": null
+          "leaderboard_private": null,
+          "report_path": "moment-match/runs/R13/report.json"
         },
         {
           "run_id": "R14",
@@ -696,12 +703,19 @@
         {
           "run_id": "R11",
           "idea": "R08 plus concatenated forward/backward final states to preserve execution order",
-          "status": "submitted",
+          "status": "completed",
           "notebook_version": 9,
           "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
-          "metric": null,
+          "metric": {
+            "metric": "MAE",
+            "value": 15.120789527893066,
+            "direction": "minimize",
+            "samples": 3000,
+            "split": "fixed_train_holdout_15pct"
+          },
           "leaderboard_public": null,
-          "leaderboard_private": null
+          "leaderboard_private": null,
+          "report_path": "lost-interpreter/runs/R11/report.json"
         },
         {
           "run_id": "R12",
@@ -1871,7 +1885,7 @@
     ]
   },
   "phase": "controlled_continuation_2026_12_01",
-  "successful_unique_experiments": 58,
+  "successful_unique_experiments": 60,
   "minimum_successful_experiments": 42,
   "saved_versions_observed": 32,
   "counting_note": "Completed unique model/decoder configurations counted from run records; queued jobs, retries and Saved Versions are not additional completed configurations.",

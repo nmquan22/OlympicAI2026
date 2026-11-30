@@ -1,11 +1,11 @@
 # Tiến độ thực nghiệm NLP
 
-**58 thí nghiệm T4 thành công đã lưu bằng chứng; mục tiêu tối thiểu 42 (7/bài).** Số thí nghiệm khác số Saved Version; lượt lỗi không được tính. Tối đa hai Saved Version đang chạy.
+**60 thí nghiệm T4 thành công đã lưu bằng chứng; mục tiêu tối thiểu 42 (7/bài).** Số thí nghiệm khác số Saved Version; lượt lỗi không được tính. Tối đa hai Saved Version đang chạy.
 
 | Bài | Đã hoàn tất | Tốt nhất trong điều kiện đã chạy |
 |---|---:|---|
-| [Moment Match](moment-match/IDEAS.md) | 12/7 | R07: public 0.6619, private 0.6162 Accuracy |
-| [Lost Interpreter](lost-interpreter/IDEAS.md) | 10/7 | R08: public 14.1608, private 16.7920 MAE |
+| [Moment Match](moment-match/IDEAS.md) | 13/7 | R07: public 0.6619, private 0.6162 Accuracy |
+| [Lost Interpreter](lost-interpreter/IDEAS.md) | 11/7 | R08: public 14.1608, private 16.7920 MAE |
 | [Word Lookups](word-lookups/IDEAS.md) | 9/7 | R08: public 0.9150, private 0.9171 Boundary F1 |
 | [Inverse Translation](inverse-translation/IDEAS.md) | 9/7 | R09: public 100.0000, private 100.0000 Competition score |
 | [Alchemy](alchemy/IDEAS.md) | 11/7 | R01: public 0.0285, private 0.0000 Accuracy |
@@ -29,7 +29,7 @@ Accuracy/MAE trên validation, LM NLL proxy và official inverse score là các 
 | R10 | BPE view + nguyên word-vector feature view được cấp | 0.64873 accuracy; Kaggle 0.6162/0.5969 Accuracy (public/private) | [Đọc](moment-match/runs/R10/LEARNED.md) |
 | R11 | Event-level decomposable cross attention with compare and aggregate | 0.65722 accuracy; Kaggle 0.6304/0.6233 Accuracy (public/private) | [Đọc](moment-match/runs/R11/LEARNED.md) |
 | R12 | Soft-DTW event alignment as a learned residual score | 0.69405 accuracy; Kaggle 0.6456/0.6253 Accuracy (public/private) | [Đọc](moment-match/runs/R12/LEARNED.md) |
-| R13 | R04 plus label smoothing to test early overconfidence | submitted | Chưa có kết quả |
+| R13 | R04 plus label smoothing to test early overconfidence | 0.69500 accuracy | [Đọc](moment-match/runs/R13/LEARNED.md) |
 | R14 | R04 plus bidirectional KL dropout consistency (R-Drop) | submitted | Chưa có kết quả |
 | R15 | R12 Soft-DTW with label smoothing to test complementary regularization | submitted | Chưa có kết quả |
 
@@ -47,7 +47,7 @@ Accuracy/MAE trên validation, LM NLL proxy và official inverse score là các 
 | R08 | BPE BiGRU + packed masking + SmoothL1 theo cùng holdout | 15.30885 MAE; Kaggle 14.1608/16.7920 MAE (public/private) | [Đọc](lost-interpreter/runs/R08/LEARNED.md) |
 | R09 | Typed instruction BPE plus exact operand channels and recurrent execution | 15.81364 MAE; Kaggle 14.9744/17.8852 MAE (public/private) | [Đọc](lost-interpreter/runs/R09/LEARNED.md) |
 | R10 | Typed instruction model with mixed easy/full curriculum | 16.31780 MAE; Kaggle 15.2480/18.4884 MAE (public/private) | [Đọc](lost-interpreter/runs/R10/LEARNED.md) |
-| R11 | R08 plus concatenated forward/backward final states to preserve execution order | submitted | Chưa có kết quả |
+| R11 | R08 plus concatenated forward/backward final states to preserve execution order | 15.12079 MAE | [Đọc](lost-interpreter/runs/R11/LEARNED.md) |
 | R12 | R09 typed operands with bidirectional instruction GRU and both final states | submitted | Chưa có kết quả |
 
 ## Word Lookups
