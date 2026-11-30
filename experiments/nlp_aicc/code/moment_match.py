@@ -22,6 +22,25 @@ MOMENT_CONFIGS[9]={**MOMENT_CONFIGS[4],"idea":"Hard max word-piece alignment ins
 MOMENT_CONFIGS[10]={**MOMENT_CONFIGS[4],"idea":"Fuse scratch BPE matching with intact supplied word-vector matching","word_view":True}
 MOMENT_CONFIGS[11]={**MOMENT_CONFIGS[4],"idea":"Event-level decomposable cross attention with compare and aggregate","compare":True}
 MOMENT_CONFIGS[12]={**MOMENT_CONFIGS[4],"idea":"Soft-DTW event alignment as a learned residual score","soft_dtw":True}
+MOMENT_CONFIGS[13]={**MOMENT_CONFIGS[4],"idea":"R04 plus label smoothing to test early overconfidence","label_smoothing":.1}
+MOMENT_CONFIGS[14]={**MOMENT_CONFIGS[4],"idea":"R04 plus bidirectional KL dropout consistency (R-Drop)","rdrop_alpha":1.}
+MOMENT_CONFIGS[15]={**MOMENT_CONFIGS[12],"idea":"R12 Soft-DTW with label smoothing to test complementary regularization","label_smoothing":.1}
+
+
+def moment_training_loss(model,features,labels,config):
+    first=model(*features)
+    smooth=config.get('label_smoothing',0.)
+    loss=F.cross_entropy(first,labels,label_smoothing=smooth)
+    if config.get('rdrop_alpha',0.):
+        second=model(*features)
+        loss=(loss+F.cross_entropy(second,labels,label_smoothing=smooth))/2
+        # Both predictions receive gradients. Float32 avoids unstable fp16 KL.
+        log_first=F.log_softmax(first.float(),-1)
+        log_second=F.log_softmax(second.float(),-1)
+        symmetric_kl=(F.kl_div(log_first,log_second.exp(),reduction='batchmean')+
+                      F.kl_div(log_second,log_first.exp(),reduction='batchmean'))/2
+        loss=loss+config['rdrop_alpha']*symmetric_kl
+    return loss
 
 
 def soft_dtw_score(similarity,gamma=.1):
@@ -251,7 +270,7 @@ def run_moment(run_id):
         for *features,y in loader:
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast("cuda",dtype=torch.float16):
-                scores=model(*[value.to(DEVICE) for value in features]);loss=F.cross_entropy(scores,y.to(DEVICE))
+                loss=moment_training_loss(model,[value.to(DEVICE) for value in features],y.to(DEVICE),config)
             assert torch.isfinite(loss)
             scaler.scale(loss).backward();scaler.unscale_(optimizer)
             nn.utils.clip_grad_norm_(model.parameters(),1)
@@ -268,6 +287,7 @@ def run_moment(run_id):
     val_scores=infer("validation").numpy();test_scores=infer("test").numpy()
     assert np.isfinite(test_scores).all()
     np.save(OUT/"validation_logits.npy",val_scores)
+    np.save(OUT/"test_logits.npy",test_scores)
     np.save(OUT/"validation_labels.npy",labels["validation"])
     probability=torch.softmax(torch.from_numpy(val_scores),1).numpy()
     predicted=val_scores.argmax(1);gold=labels["validation"]

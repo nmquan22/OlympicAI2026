@@ -18,6 +18,8 @@ LOST_CONFIGS={
 LOST_CONFIGS[8]={**LOST_CONFIGS[1],"idea":"Scratch BPE BiGRU with packed sequences, masked pooling and SmoothL1","backbone":"bigru","loss":"smooth_l1"}
 LOST_CONFIGS[9]=dict(idea="Typed instruction BPE plus exact operand channels and recurrent execution",curriculum=False,papers=['1410.4615','1511.06279','2001.05016'])
 LOST_CONFIGS[10]={**LOST_CONFIGS[9],"idea":"Typed instruction model with mixed easy/full curriculum","curriculum":True}
+LOST_CONFIGS[11]={**LOST_CONFIGS[8],"idea":"R08 plus concatenated forward/backward final states to preserve execution order","final_state":True}
+LOST_CONFIGS[12]={**LOST_CONFIGS[9],"idea":"R09 typed operands with bidirectional instruction GRU and both final states","bidirectional":True}
 
 def program_text(value,structured):
     text=str(value).replace(";"," ; ")
@@ -58,23 +60,25 @@ class ProgramTransformer(nn.Module):
 
 
 class ProgramBiGRU(nn.Module):
-    def __init__(self,vocab,dim=128):
+    def __init__(self,vocab,dim=128,final_state=False):
         super().__init__()
+        self.final_state=final_state
         self.embedding=nn.Embedding(vocab,dim,padding_idx=0)
         self.gru=nn.GRU(dim,dim,2,batch_first=True,bidirectional=True,dropout=.1)
-        self.head=nn.Sequential(nn.Linear(dim*4,256),nn.GELU(),nn.Dropout(.1),nn.Linear(256,128),nn.GELU(),nn.Linear(128,1))
+        self.head=nn.Sequential(nn.Linear(dim*(6 if final_state else 4),256),nn.GELU(),nn.Dropout(.1),nn.Linear(256,128),nn.GELU(),nn.Linear(128,1))
         self.auxiliary=nn.Linear(dim*4,1)
     def forward(self,ids,numbers):
         lengths=ids.ne(0).sum(1).clamp(min=1).cpu()
         packed=nn.utils.rnn.pack_padded_sequence(self.embedding(ids),lengths,batch_first=True,enforce_sorted=False)
-        encoded,_=self.gru(packed)
+        encoded,last=self.gru(packed)
         h,_=nn.utils.rnn.pad_packed_sequence(encoded,batch_first=True,total_length=ids.shape[1])
         representation=pools(h,ids.eq(0))
-        return self.head(representation).squeeze(-1),self.auxiliary(representation).squeeze(-1)
+        output=torch.cat([representation,last[-2],last[-1]],-1) if self.final_state else representation
+        return self.head(output).squeeze(-1),self.auxiliary(representation).squeeze(-1)
 
 
 def run_lost(run_id):
-    if run_id>=9:return run_lost_typed(run_id)
+    if run_id in (9,10,12):return run_lost_typed(run_id)
     config={**LOST_CONFIGS[run_id],"epochs":45,"budget_seconds":300,"batch_size":128,"bpe_vocab":2048,"max_length":192}
     info=start_run("lost-interpreter",run_id,config)
     root=find_data("lost-interpreter-aicc-round-5")
@@ -104,7 +108,7 @@ def run_lost(run_id):
     aux=(aux-am)/astd
     tr=TensorDataset(torch.from_numpy(ids[tr_idx]),torch.from_numpy(num[tr_idx]),
                      torch.from_numpy(target[tr_idx]),torch.from_numpy(aux[tr_idx]))
-    model=(ProgramBiGRU(tokenizer.get_vocab_size()) if config.get("backbone")=="bigru" else ProgramTransformer(tokenizer.get_vocab_size(),config)).to(DEVICE)
+    model=(ProgramBiGRU(tokenizer.get_vocab_size(),final_state=config.get("final_state",False)) if config.get("backbone")=="bigru" else ProgramTransformer(tokenizer.get_vocab_size(),config)).to(DEVICE)
     optim=torch.optim.AdamW(model.parameters(),lr=8e-4,weight_decay=0.01)
     scaler=torch.amp.GradScaler("cuda")
     loader=DataLoader(tr,batch_size=config["batch_size"],shuffle=True,num_workers=0)
@@ -177,13 +181,14 @@ def parse_instructions(program):
 
 
 class TypedProgramGRU(nn.Module):
-    def __init__(self,vocab,operand_width,dim=128):
+    def __init__(self,vocab,operand_width,dim=128,bidirectional=False):
         super().__init__()
+        self.bidirectional=bidirectional
         self.embedding=nn.Embedding(vocab,64,padding_idx=0)
         self.opcode=nn.Embedding(13,32,padding_idx=0)
         self.instruction=nn.Sequential(nn.Linear(96+operand_width,dim),nn.GELU(),nn.LayerNorm(dim))
-        self.gru=nn.GRU(dim,dim,2,batch_first=True,dropout=.1)
-        self.head=nn.Sequential(nn.Linear(dim*3,256),nn.GELU(),nn.Dropout(.1),nn.Linear(256,1))
+        self.gru=nn.GRU(dim,dim,2,batch_first=True,dropout=.1,bidirectional=bidirectional)
+        self.head=nn.Sequential(nn.Linear(dim*(6 if bidirectional else 3),256),nn.GELU(),nn.Dropout(.1),nn.Linear(256,1))
     def forward(self,ids,opcodes,operands):
         valid=ids.ne(0).unsqueeze(-1)
         lexical=(self.embedding(ids)*valid).sum(2)/valid.sum(2).clamp(min=1)
@@ -192,7 +197,8 @@ class TypedProgramGRU(nn.Module):
         packed=nn.utils.rnn.pack_padded_sequence(x,lengths,batch_first=True,enforce_sorted=False)
         h,last=self.gru(packed)
         h,_=nn.utils.rnn.pad_packed_sequence(h,batch_first=True,total_length=opcodes.shape[1])
-        representation=torch.cat([pools(h,opcodes.eq(0)),last[-1]],-1)
+        final=torch.cat([last[-2],last[-1]],-1) if self.bidirectional else last[-1]
+        representation=torch.cat([pools(h,opcodes.eq(0)),final],-1)
         return self.head(representation).squeeze(-1)
 
 
@@ -220,7 +226,7 @@ def run_lost_typed(run_id):
     assert np.isfinite(values).all()
     n=len(train);truth=train.output.to_numpy(np.float32);ym=float(truth[tr].mean());ys=max(float(truth[tr].std()),1e-6)
     target=(truth-ym)/ys
-    model=TypedProgramGRU(tokenizer.get_vocab_size(),max_args*3).to(DEVICE)
+    model=TypedProgramGRU(tokenizer.get_vocab_size(),max_args*3,bidirectional=cfg.get('bidirectional',False)).to(DEVICE)
     optimizer=torch.optim.AdamW(model.parameters(),lr=8e-4,weight_decay=.01);scaler=torch.amp.GradScaler('cuda')
     @torch.inference_mode()
     def predict(indices):
