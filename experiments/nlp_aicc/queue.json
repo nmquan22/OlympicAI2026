@@ -374,11 +374,24 @@
             "samples": 1059,
             "split": "provided_validation"
           },
-          "leaderboard_public": null,
-          "leaderboard_private": null,
+          "leaderboard_public": 0.6477,
+          "leaderboard_private": 0.6406,
           "report_path": "moment-match/runs/R13/report.json",
           "script_version_id": 376369603,
-          "submission_status": "not_submitted"
+          "submission_status": "completed",
+          "leaderboard_metric": "Accuracy",
+          "leaderboard_direction": "maximize",
+          "score_precision": "4 decimals shown by Kaggle UI",
+          "frozen_before_scoring": true,
+          "submission_evidence": {
+            "url": "https://www.kaggle.com/competitions/moment-match-aicc-round-10/submissions",
+            "run": "R13",
+            "public": 0.6477,
+            "private": 0.6406,
+            "version_id": 376369603,
+            "output_file": "moment-match/R13/submission.csv",
+            "description_note": "Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed."
+          }
         },
         {
           "run_id": "R14",
@@ -393,11 +406,24 @@
             "samples": 1059,
             "split": "provided_validation"
           },
-          "leaderboard_public": null,
-          "leaderboard_private": null,
+          "leaderboard_public": 0.6456,
+          "leaderboard_private": 0.6324,
           "script_version_id": 376369603,
           "report_path": "moment-match/runs/R14/report.json",
-          "submission_status": "not_submitted"
+          "submission_status": "completed",
+          "leaderboard_metric": "Accuracy",
+          "leaderboard_direction": "maximize",
+          "score_precision": "4 decimals shown by Kaggle UI",
+          "frozen_before_scoring": true,
+          "submission_evidence": {
+            "url": "https://www.kaggle.com/competitions/moment-match-aicc-round-10/submissions",
+            "run": "R14",
+            "public": 0.6456,
+            "private": 0.6324,
+            "version_id": 376369603,
+            "output_file": "moment-match/R14/submission.csv",
+            "description_note": "Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed."
+          }
         },
         {
           "run_id": "R15",
@@ -412,11 +438,24 @@
             "samples": 1059,
             "split": "provided_validation"
           },
-          "leaderboard_public": null,
-          "leaderboard_private": null,
+          "leaderboard_public": 0.6497,
+          "leaderboard_private": 0.6385,
           "script_version_id": 376369603,
           "report_path": "moment-match/runs/R15/report.json",
-          "submission_status": "not_submitted"
+          "submission_status": "completed",
+          "leaderboard_metric": "Accuracy",
+          "leaderboard_direction": "maximize",
+          "score_precision": "4 decimals shown by Kaggle UI",
+          "frozen_before_scoring": true,
+          "submission_evidence": {
+            "url": "https://www.kaggle.com/competitions/moment-match-aicc-round-10/submissions",
+            "run": "R15",
+            "public": 0.6497,
+            "private": 0.6385,
+            "version_id": 376369603,
+            "output_file": "moment-match/R15/submission.csv",
+            "description_note": "Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed."
+          }
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments"
@@ -733,11 +772,24 @@
             "samples": 3000,
             "split": "fixed_train_holdout_15pct"
           },
-          "leaderboard_public": null,
-          "leaderboard_private": null,
+          "leaderboard_public": 14.0532,
+          "leaderboard_private": 16.5924,
           "report_path": "lost-interpreter/runs/R11/report.json",
           "script_version_id": 376369828,
-          "submission_status": "not_submitted"
+          "submission_status": "completed",
+          "leaderboard_metric": "MAE",
+          "leaderboard_direction": "minimize",
+          "score_precision": "4 decimals shown by Kaggle UI",
+          "frozen_before_scoring": true,
+          "submission_evidence": {
+            "url": "https://www.kaggle.com/competitions/lost-interpreter-aicc-round-5/submissions",
+            "run": "R11",
+            "public": 14.0532,
+            "private": 16.5924,
+            "version_id": 376369828,
+            "output_file": "lost-interpreter/R11/submission.csv",
+            "description_note": "Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed."
+          }
         },
         {
           "run_id": "R12",
@@ -752,11 +804,24 @@
             "samples": 3000,
             "split": "fixed_train_holdout_15pct"
           },
-          "leaderboard_public": null,
-          "leaderboard_private": null,
+          "leaderboard_public": 13.5204,
+          "leaderboard_private": 16.0668,
           "script_version_id": 376369828,
           "report_path": "lost-interpreter/runs/R12/report.json",
-          "submission_status": "not_submitted"
+          "submission_status": "completed",
+          "leaderboard_metric": "MAE",
+          "leaderboard_direction": "minimize",
+          "score_precision": "4 decimals shown by Kaggle UI",
+          "frozen_before_scoring": true,
+          "submission_evidence": {
+            "url": "https://www.kaggle.com/competitions/lost-interpreter-aicc-round-5/submissions",
+            "run": "R12",
+            "public": 13.5204,
+            "private": 16.0668,
+            "version_id": 376369828,
+            "output_file": "lost-interpreter/R12/submission.csv",
+            "description_note": "Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed."
+          }
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments"
@@ -1915,12 +1980,12 @@
       900
     ]
   },
-  "phase": "continuation_trained_logged_submissions_pending",
+  "phase": "new_rounds_research",
   "successful_unique_experiments": 63,
   "minimum_successful_experiments": 42,
   "saved_versions_observed": 32,
   "counting_note": "Completed unique model/decoder configurations counted from run records; queued jobs, retries and Saved Versions are not additional completed configurations.",
   "saved_versions_count_note": "Unique task/version pairs referenced by queued or completed run records; failed/unrecorded versions may be absent.",
-  "scored_unique_submissions": 58,
+  "scored_unique_submissions": 63,
   "current_active_runs": 0
 }

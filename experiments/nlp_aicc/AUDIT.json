@@ -1,7 +1,7 @@
 {
   "success": true,
   "successful_unique_experiments": 63,
-  "scored_unique_submissions": 58,
+  "scored_unique_submissions": 63,
   "by_task": {
     "moment-match": {
       "successful_unique": 15,

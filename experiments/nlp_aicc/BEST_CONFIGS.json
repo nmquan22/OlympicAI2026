@@ -9,14 +9,14 @@
       "samples": 1059,
       "split": "provided_validation"
     },
-    "public_score": null,
-    "private_score": null,
+    "public_score": 0.6477,
+    "private_score": 0.6406,
     "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
     "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments?scriptVersionId=376369603",
     "notebook_version": 12,
     "script_version_id": 376369603,
     "output_file": "moment-match/R13/submission.csv",
-    "submission_status": "not_submitted"
+    "submission_status": "completed"
   },
   "lost-interpreter": {
     "run_id": "R12",
@@ -28,14 +28,14 @@
       "samples": 3000,
       "split": "fixed_train_holdout_15pct"
     },
-    "public_score": null,
-    "private_score": null,
+    "public_score": 13.5204,
+    "private_score": 16.0668,
     "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
     "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments?scriptVersionId=376369828",
     "notebook_version": 9,
     "script_version_id": 376369828,
     "output_file": "lost-interpreter/R12/submission.csv",
-    "submission_status": "not_submitted"
+    "submission_status": "completed"
   },
   "word-lookups": {
     "run_id": "R08",

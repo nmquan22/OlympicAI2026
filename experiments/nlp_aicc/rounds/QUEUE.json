@@ -1,0 +1,119 @@
+{
+  "scope": "Remaining NLP and mixed CV-NLP tasks in official main AICC rounds0-12",
+  "date_local": "2026-12-01",
+  "max_concurrent_saved_versions": 2,
+  "previous_completed_configurations": 63,
+  "previous_scored_submissions": 63,
+  "items": [
+    {
+      "id": "autocorrect",
+      "round": 1,
+      "title": "Autocorrect",
+      "competition_slug": "autocorrect-aicc-round-1-2",
+      "url": "https://www.kaggle.com/competitions/autocorrect-aicc-round-1-2",
+      "status": "source_prepared_awaiting_terms",
+      "rules_accepted": false,
+      "code_path": "code/autocorrect.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
+      "runs": []
+    },
+    {
+      "id": "essay-gap",
+      "round": 2,
+      "title": "Essay Gap",
+      "competition_slug": "essay-gap-aicc-round-2",
+      "url": "https://www.kaggle.com/competitions/essay-gap-aicc-round-2",
+      "status": "source_prepared_awaiting_terms",
+      "rules_accepted": false,
+      "code_path": "code/essay_gap.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
+      "runs": []
+    },
+    {
+      "id": "polarity",
+      "round": 7,
+      "title": "Polarity",
+      "competition_slug": "polarity-aicc-round-7",
+      "url": "https://www.kaggle.com/competitions/polarity-aicc-round-7",
+      "status": "source_prepared_awaiting_terms",
+      "rules_accepted": false,
+      "code_path": "code/pair_tasks.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
+      "runs": []
+    },
+    {
+      "id": "scientific-facts",
+      "round": 7,
+      "title": "Scientific Facts",
+      "competition_slug": "scientific-facts-aicc-round-7",
+      "url": "https://www.kaggle.com/competitions/scientific-facts-aicc-round-7",
+      "status": "source_prepared_awaiting_terms",
+      "rules_accepted": false,
+      "code_path": "code/pair_tasks.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
+      "runs": []
+    },
+    {
+      "id": "archivists-cards",
+      "round": 8,
+      "title": "Archivist's Cards",
+      "url": "https://judge.nitro-ai.org/competitions/aicc/aicc-round-8/3/view",
+      "status": "awaiting_verified_data_route",
+      "kaggle_mirror": null,
+      "rules_accepted": false,
+      "runs": []
+    },
+    {
+      "id": "shuffled",
+      "round": 9,
+      "title": "Shuffled",
+      "competition_slug": "shuffled-aicc-round-9",
+      "url": "https://www.kaggle.com/competitions/shuffled-aicc-round-9",
+      "status": "queued_statement_review",
+      "rules_accepted": false,
+      "code_path": null,
+      "planned_configurations": [],
+      "runs": []
+    },
+    {
+      "id": "put-the-sounds-back-together",
+      "round": 12,
+      "title": "Put the Sounds Back Together",
+      "competition_slug": "put-the-sounds-back-together-aicc-round-12",
+      "url": "https://www.kaggle.com/competitions/put-the-sounds-back-together-aicc-round-12",
+      "status": "queued_statement_review",
+      "rules_accepted": false,
+      "code_path": null,
+      "planned_configurations": [],
+      "runs": []
+    },
+    {
+      "id": "alakazam",
+      "round": 12,
+      "title": "Alakazam",
+      "competition_slug": "alakazam-aicc-round-12",
+      "url": "https://www.kaggle.com/competitions/alakazam-aicc-round-12",
+      "status": "queued_statement_review",
+      "rules_accepted": false,
+      "code_path": null,
+      "planned_configurations": [],
+      "runs": []
+    }
+  ]
+}

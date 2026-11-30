@@ -11,3 +11,6 @@ R09,0.6467,0.6182,374710491,moment-match/R09/submission.csv,Source version/outpu
 R10,0.6162,0.5969,374715490,moment-match/R10/submission.csv,Source version/output verified; description is correct.
 R11,0.6304,0.6233,374734057,moment-match/R11/submission.csv,Paper-guided preset frozen before scoring; source version and path checked in submission form.
 R12,0.6456,0.6253,374734057,moment-match/R12/submission.csv,Paper-guided preset frozen before scoring; source version and path checked in submission form.
+R13,0.6477,0.6406,376369603,moment-match/R13/submission.csv,Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed.
+R14,0.6456,0.6324,376369603,moment-match/R14/submission.csv,Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed.
+R15,0.6497,0.6385,376369603,moment-match/R15/submission.csv,Post-contest continuation explicitly authorized on 2026-12-01; version and output selected in Kaggle UI; Complete after deadline observed.
