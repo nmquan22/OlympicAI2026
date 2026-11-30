@@ -11,7 +11,7 @@
       "competition_slug": "moment-match-aicc-round-10",
       "rules_accepted": true,
       "source_notebook": "round-10/moment-match.ipynb",
-      "status": "completed",
+      "status": "running_experiments",
       "runs": [
         {
           "run_id": "R01",
@@ -360,6 +360,36 @@
             "output_file": "moment-match/R12/submission.csv",
             "description_note": "Paper-guided preset frozen before scoring; source version and path checked in submission form."
           }
+        },
+        {
+          "run_id": "R13",
+          "idea": "R04 plus label smoothing to test early overconfidence",
+          "status": "submitted",
+          "notebook_version": 12,
+          "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+          "metric": null,
+          "leaderboard_public": null,
+          "leaderboard_private": null
+        },
+        {
+          "run_id": "R14",
+          "idea": "R04 plus bidirectional KL dropout consistency (R-Drop)",
+          "status": "submitted",
+          "notebook_version": 12,
+          "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+          "metric": null,
+          "leaderboard_public": null,
+          "leaderboard_private": null
+        },
+        {
+          "run_id": "R15",
+          "idea": "R12 Soft-DTW with label smoothing to test complementary regularization",
+          "status": "submitted",
+          "notebook_version": 12,
+          "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+          "metric": null,
+          "leaderboard_public": null,
+          "leaderboard_private": null
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-moment-match-learning-experiments"
@@ -371,7 +401,7 @@
       "competition_slug": "lost-interpreter-aicc-round-5",
       "rules_accepted": true,
       "source_notebook": "round-5/lost-interpreter.ipynb",
-      "status": "completed",
+      "status": "running_experiments",
       "runs": [
         {
           "run_id": "R01",
@@ -662,6 +692,26 @@
             "output_file": "lost-interpreter/R10/submission.csv",
             "description_note": "Paper-guided preset frozen before scoring; source version and path checked in submission form."
           }
+        },
+        {
+          "run_id": "R11",
+          "idea": "R08 plus concatenated forward/backward final states to preserve execution order",
+          "status": "submitted",
+          "notebook_version": 9,
+          "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+          "metric": null,
+          "leaderboard_public": null,
+          "leaderboard_private": null
+        },
+        {
+          "run_id": "R12",
+          "idea": "R09 typed operands with bidirectional instruction GRU and both final states",
+          "status": "submitted",
+          "notebook_version": 9,
+          "source_commit": "4031a672a5d272fa4679e39268a1ced2faa58cb9",
+          "metric": null,
+          "leaderboard_public": null,
+          "leaderboard_private": null
         }
       ],
       "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-lost-interpreter-learning-experiments"
@@ -1820,8 +1870,8 @@
       900
     ]
   },
-  "phase": "tally_in_progress",
-  "successful_unique_experiments": 54,
+  "phase": "controlled_continuation_2026_12_01",
+  "successful_unique_experiments": 58,
   "minimum_successful_experiments": 42,
   "saved_versions_observed": 32,
   "counting_note": "Completed unique model/decoder configurations counted from run records; queued jobs, retries and Saved Versions are not additional completed configurations.",

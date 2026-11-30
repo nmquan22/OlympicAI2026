@@ -29,6 +29,9 @@ Accuracy/MAE trên validation, LM NLL proxy và official inverse score là các 
 | R10 | BPE view + nguyên word-vector feature view được cấp | 0.64873 accuracy; Kaggle 0.6162/0.5969 Accuracy (public/private) | [Đọc](moment-match/runs/R10/LEARNED.md) |
 | R11 | Event-level decomposable cross attention with compare and aggregate | 0.65722 accuracy; Kaggle 0.6304/0.6233 Accuracy (public/private) | [Đọc](moment-match/runs/R11/LEARNED.md) |
 | R12 | Soft-DTW event alignment as a learned residual score | 0.69405 accuracy; Kaggle 0.6456/0.6253 Accuracy (public/private) | [Đọc](moment-match/runs/R12/LEARNED.md) |
+| R13 | R04 plus label smoothing to test early overconfidence | submitted | Chưa có kết quả |
+| R14 | R04 plus bidirectional KL dropout consistency (R-Drop) | submitted | Chưa có kết quả |
+| R15 | R12 Soft-DTW with label smoothing to test complementary regularization | submitted | Chưa có kết quả |
 
 ## Lost Interpreter
 
@@ -44,6 +47,8 @@ Accuracy/MAE trên validation, LM NLL proxy và official inverse score là các 
 | R08 | BPE BiGRU + packed masking + SmoothL1 theo cùng holdout | 15.30885 MAE; Kaggle 14.1608/16.7920 MAE (public/private) | [Đọc](lost-interpreter/runs/R08/LEARNED.md) |
 | R09 | Typed instruction BPE plus exact operand channels and recurrent execution | 15.81364 MAE; Kaggle 14.9744/17.8852 MAE (public/private) | [Đọc](lost-interpreter/runs/R09/LEARNED.md) |
 | R10 | Typed instruction model with mixed easy/full curriculum | 16.31780 MAE; Kaggle 15.2480/18.4884 MAE (public/private) | [Đọc](lost-interpreter/runs/R10/LEARNED.md) |
+| R11 | R08 plus concatenated forward/backward final states to preserve execution order | submitted | Chưa có kết quả |
+| R12 | R09 typed operands with bidirectional instruction GRU and both final states | submitted | Chưa có kết quả |
 
 ## Word Lookups
 
