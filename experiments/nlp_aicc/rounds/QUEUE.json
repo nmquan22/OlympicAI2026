@@ -97,11 +97,12 @@
       "title": "Put the Sounds Back Together",
       "competition_slug": "put-the-sounds-back-together-aicc-round-12",
       "url": "https://www.kaggle.com/competitions/put-the-sounds-back-together-aicc-round-12",
-      "status": "queued_statement_review",
+      "status": "statement_and_baseline_reviewed_awaiting_terms",
       "rules_accepted": false,
       "code_path": null,
       "planned_configurations": [],
-      "runs": []
+      "runs": [],
+      "research_path": "research/round12_review.md"
     },
     {
       "id": "alakazam",
@@ -109,11 +110,33 @@
       "title": "Alakazam",
       "competition_slug": "alakazam-aicc-round-12",
       "url": "https://www.kaggle.com/competitions/alakazam-aicc-round-12",
-      "status": "queued_statement_review",
+      "status": "statement_and_baseline_reviewed_awaiting_terms",
       "rules_accepted": false,
       "code_path": null,
       "planned_configurations": [],
-      "runs": []
+      "runs": [],
+      "research_path": "research/round12_review.md"
     }
-  ]
+  ],
+  "architecture_checks": {
+    "status": "passed",
+    "count": 9,
+    "script_version_id": 376380962,
+    "evidence_path": "checks/evidence.json",
+    "counts_as_training": false
+  },
+  "blocking_action": {
+    "task": "autocorrect",
+    "observed": "Join the competition to create a Notebook; I Understand and Accept modal displayed",
+    "status": "awaiting_user_answer_to_terms_confirmation",
+    "question_scope": [
+      "autocorrect",
+      "essay-gap",
+      "polarity",
+      "scientific-facts",
+      "shuffled",
+      "put-the-sounds-back-together",
+      "alakazam"
+    ]
+  }
 }

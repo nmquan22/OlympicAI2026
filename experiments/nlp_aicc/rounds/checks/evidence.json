@@ -1,0 +1,21 @@
+{
+  "status": "successful",
+  "kind": "architecture_canary_not_training",
+  "source_commit": "974090a78c9020f69ded6e61883e0a72b24c01b9",
+  "version": 1,
+  "script_version_id": 376380962,
+  "notebook_url": "https://www.kaggle.com/code/shareaccc3a/aicc-nlp-remaining-rounds-architecture-checks?scriptVersionId=376380962",
+  "runtime_seconds": 41.1,
+  "checks": [
+    "full_length_chunk_coverage",
+    "CharCNN_padding_invariance",
+    "Essay_R1_candidate_equivariance_and_backward",
+    "Essay_R2_candidate_equivariance_and_backward",
+    "Essay_R3_candidate_equivariance_and_backward",
+    "Pair_False_2_backward",
+    "Pair_False_3_backward",
+    "Pair_True_2_backward",
+    "Pair_True_3_backward"
+  ],
+  "sha256": "2f4fab6ad2f4b2d7159342caa34a2a0060fef61af7ff11983c6e3fbffed446e1"
+}
