@@ -1,0 +1,218 @@
+[
+  {
+    "task": "autocorrect",
+    "run_id": "R01",
+    "config": {
+      "idea": "Train-only character confusion channel",
+      "pretrained": false,
+      "inference_device": "CPU",
+      "inference_limit_seconds": 250,
+      "chunk": 256,
+      "stride": 224,
+      "train_budget_seconds": 180
+    },
+    "seed": 42,
+    "device": "CPU",
+    "source_commit": "974090a78c9020f69ded6e61883e0a72b24c01b9",
+    "status": "completed",
+    "elapsed_seconds": 15.501316785812378,
+    "validation": {
+      "metric": "CER",
+      "value": 0.10701347068618733,
+      "direction": "minimize",
+      "samples": 1586,
+      "split": "clean_text_group_disjoint_15pct_seed42",
+      "uncorrected_CER": 0.10756554798894652
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 2643,
+      "no_header": true,
+      "order_preserved": true,
+      "all_character_positions_covered": true
+    },
+    "history": [],
+    "artifacts": {
+      "train_sha256": "b55aa6fbdbae978d813b93ea04a3612bb40689d2d88a19724a502d0f0d2ac948",
+      "test_inference_cpu_seconds": 5.714488744735718,
+      "weights": "scratch",
+      "token_unit": "character_required_for_aligned_correction",
+      "test_fit": false
+    },
+    "leaderboard_public": null,
+    "leaderboard_private": null,
+    "peak_gpu_memory_mb": 0
+  },
+  {
+    "task": "autocorrect",
+    "run_id": "R02",
+    "config": {
+      "idea": "Train-only noisy trigram context with smoothed backoff",
+      "pretrained": false,
+      "inference_device": "CPU",
+      "inference_limit_seconds": 250,
+      "chunk": 256,
+      "stride": 224,
+      "train_budget_seconds": 180
+    },
+    "seed": 42,
+    "device": "CPU",
+    "source_commit": "974090a78c9020f69ded6e61883e0a72b24c01b9",
+    "status": "completed",
+    "elapsed_seconds": 67.54667162895203,
+    "validation": {
+      "metric": "CER",
+      "value": 0.09066601412124214,
+      "direction": "minimize",
+      "samples": 1586,
+      "split": "clean_text_group_disjoint_15pct_seed42",
+      "uncorrected_CER": 0.10756554798894652
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 2643,
+      "no_header": true,
+      "order_preserved": true,
+      "all_character_positions_covered": true
+    },
+    "history": [],
+    "artifacts": {
+      "train_sha256": "b55aa6fbdbae978d813b93ea04a3612bb40689d2d88a19724a502d0f0d2ac948",
+      "test_inference_cpu_seconds": 38.9831383228302,
+      "weights": "scratch",
+      "token_unit": "character_required_for_aligned_correction",
+      "test_fit": false
+    },
+    "leaderboard_public": null,
+    "leaderboard_private": null,
+    "peak_gpu_memory_mb": 0
+  },
+  {
+    "task": "autocorrect",
+    "run_id": "R03",
+    "config": {
+      "idea": "Scratch dilated character CNN; full-length overlapping CPU inference",
+      "pretrained": false,
+      "inference_device": "CPU",
+      "inference_limit_seconds": 250,
+      "chunk": 256,
+      "stride": 224,
+      "train_budget_seconds": 180
+    },
+    "seed": 42,
+    "device": "Tesla T4",
+    "source_commit": "974090a78c9020f69ded6e61883e0a72b24c01b9",
+    "status": "completed",
+    "elapsed_seconds": 96.97632598876953,
+    "validation": {
+      "metric": "CER",
+      "value": 0.06781598219028463,
+      "direction": "minimize",
+      "samples": 1586,
+      "split": "clean_text_group_disjoint_15pct_seed42",
+      "uncorrected_CER": 0.10756554798894652
+    },
+    "submission_checks": {
+      "ids_unique": true,
+      "schema_valid": true,
+      "row_count": 2643,
+      "no_header": true,
+      "order_preserved": true,
+      "all_character_positions_covered": true
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5786159472485467,
+        "validation_CER": 0.08565056590410368
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.38371819519597616,
+        "validation_CER": 0.08027005035342895
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3465455529829448,
+        "validation_CER": 0.07682727639874504
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.32468137992974605,
+        "validation_CER": 0.07576390588225931
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.31053192670375235,
+        "validation_CER": 0.07389778512554536
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.300370010746074,
+        "validation_CER": 0.07318157673277668
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.2932745506324529,
+        "validation_CER": 0.0722176796041755
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.2873380459751544,
+        "validation_CER": 0.07146864499340491
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.28275118649754066,
+        "validation_CER": 0.07089269407755343
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.2795419996004224,
+        "validation_CER": 0.06967315034208899
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.27542574348310045,
+        "validation_CER": 0.06919766754800089
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.2729394183996831,
+        "validation_CER": 0.06896887875586644
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.2704561897650922,
+        "validation_CER": 0.06914693612017977
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.26798174589498275,
+        "validation_CER": 0.06849041176014181
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.2660877566831381,
+        "validation_CER": 0.06789655563447111
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.2642532168696615,
+        "validation_CER": 0.06781598219028463
+      }
+    ],
+    "artifacts": {
+      "train_sha256": "b55aa6fbdbae978d813b93ea04a3612bb40689d2d88a19724a502d0f0d2ac948",
+      "test_inference_cpu_seconds": 8.842118978500366,
+      "weights": "scratch",
+      "token_unit": "character_required_for_aligned_correction",
+      "test_fit": false
+    },
+    "leaderboard_public": null,
+    "leaderboard_private": null,
+    "peak_gpu_memory_mb": 75.77197265625
+  }
+]

@@ -48,6 +48,11 @@ class CharConv(nn.Module):
         return logits+F.one_hot(x,self.embedding.num_embeddings).to(logits.dtype)*2
 
 def run_task(run):
+    if run>=4:
+        from urllib.request import urlopen
+        url=f"https://raw.githubusercontent.com/nmquan22/OlympicAI2026/{SOURCE_COMMIT}/experiments/nlp_aicc/rounds/code/autocorrect_advanced.py"
+        exec(compile(urlopen(url).read().decode(),'autocorrect_advanced.py','exec'),globals())
+        return run_advanced(run)
     cfg=dict(idea={1:'Train-only character confusion channel',2:'Train-only noisy trigram context with smoothed backoff',3:'Scratch dilated character CNN; full-length overlapping CPU inference'}[run],pretrained=False,inference_device='CPU',inference_limit_seconds=250,chunk=256,stride=224,train_budget_seconds=180)
     device,out,info=begin('autocorrect',run,cfg,cuda=run==3)
     root=data_root('autocorrect-aicc-round-1-2')
@@ -112,7 +117,7 @@ def run_task(run):
     baseline=cer(truth,val_input)
     worst=sorted(range(len(va)),key=lambda i:cer([truth[i]],[vp[i]]),reverse=True)[:5]
     print('AUTOCORRECT_ERRORS '+json.dumps([dict(row_index=int(va[i]),source=val_input[i][:160],truth=truth[i][:160],prediction=vp[i][:160]) for i in worst]),flush=True)
-    sub=pd.DataFrame({'corrected':tp})
+    sub=pd.DataFrame({'id':range(len(tp)),'corrected':tp})
     return finish(info,out,dict(metric='CER',value=score,direction='minimize',samples=len(va),split='clean_text_group_disjoint_15pct_seed42',uncorrected_CER=baseline),sub,
-                  dict(ids_unique=True,schema_valid=list(sub)==['corrected'],row_count=len(sub),no_header=True,order_preserved=True,all_character_positions_covered=all(len(a)==len(b) for a,b in zip(tp,test.misspell))),history,header=False,
+                  dict(ids_unique=True,schema_valid=list(sub)==['id','corrected'],row_count=len(sub),header=True,order_preserved=True,all_character_positions_covered=all(len(a)==len(b) for a,b in zip(tp,test.misspell))),history,header=True,
                   artifacts=dict(train_sha256=file_hash(root/'train.csv'),test_inference_cpu_seconds=infer_seconds,weights='scratch',token_unit='character_required_for_aligned_correction',test_fit=False))

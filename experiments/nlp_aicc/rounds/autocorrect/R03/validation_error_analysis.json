@@ -1,0 +1,113 @@
+{
+  "run_id": "R03",
+  "character_alignment_counts": {
+    "noisy_characters": 1005294,
+    "original_errors": 121882,
+    "corrected_errors": 71209,
+    "fixed_original_errors": 60476,
+    "introduced_errors": 9803,
+    "remaining_substitution_errors": 61406
+  },
+  "common_prediction_truth_errors": [
+    [
+      "i",
+      "o",
+      1365
+    ],
+    [
+      "o",
+      "i",
+      981
+    ],
+    [
+      "t",
+      "r",
+      950
+    ],
+    [
+      "a",
+      "e",
+      895
+    ],
+    [
+      "e",
+      "r",
+      885
+    ],
+    [
+      "r",
+      "e",
+      876
+    ],
+    [
+      "i",
+      "u",
+      775
+    ],
+    [
+      "a",
+      "s",
+      761
+    ],
+    [
+      "r",
+      "t",
+      695
+    ],
+    [
+      "s",
+      "e",
+      688
+    ],
+    [
+      "m",
+      "n",
+      596
+    ],
+    [
+      "u",
+      "i",
+      592
+    ],
+    [
+      "e",
+      "s",
+      591
+    ],
+    [
+      "s",
+      "d",
+      546
+    ],
+    [
+      "a",
+      "i",
+      541
+    ],
+    [
+      "e",
+      "a",
+      514
+    ],
+    [
+      "a",
+      "o",
+      505
+    ],
+    [
+      "d",
+      "r",
+      497
+    ],
+    [
+      "o",
+      "l",
+      497
+    ],
+    [
+      "n",
+      "m",
+      496
+    ]
+  ]
+}

@@ -11,15 +11,33 @@
       "title": "Autocorrect",
       "competition_slug": "autocorrect-aicc-round-1-2",
       "url": "https://www.kaggle.com/competitions/autocorrect-aicc-round-1-2",
-      "status": "source_prepared_awaiting_terms",
-      "rules_accepted": false,
+      "status": "three_completed_three_submitted_scoring",
+      "rules_accepted": true,
       "code_path": "code/autocorrect.py",
       "planned_configurations": [
         1,
         2,
         3
       ],
-      "runs": []
+      "runs": [
+        {
+          "run_id": "R01",
+          "status": "completed",
+          "submission_status": "pending_or_scored"
+        },
+        {
+          "run_id": "R02",
+          "status": "completed",
+          "submission_status": "pending_or_scored"
+        },
+        {
+          "run_id": "R03",
+          "status": "completed",
+          "submission_status": "pending_or_scored"
+        }
+      ],
+      "training_script_id": 376578400,
+      "conversion_script_id": 376581869
     },
     {
       "id": "essay-gap",
@@ -27,7 +45,7 @@
       "title": "Essay Gap",
       "competition_slug": "essay-gap-aicc-round-2",
       "url": "https://www.kaggle.com/competitions/essay-gap-aicc-round-2",
-      "status": "source_prepared_awaiting_terms",
+      "status": "blocked_by_automatic_approval_review_terms",
       "rules_accepted": false,
       "code_path": "code/essay_gap.py",
       "planned_configurations": [
@@ -126,9 +144,9 @@
     "counts_as_training": false
   },
   "blocking_action": {
-    "task": "autocorrect",
-    "observed": "Join the competition to create a Notebook; I Understand and Accept modal displayed",
-    "status": "awaiting_user_answer_to_terms_confirmation",
+    "task": "essay-gap",
+    "observed": "Click I Understand and Accept rejected: legally binding competition terms require confirmation at action time; prior blanket authorization insufficient",
+    "status": "rejected_by_automatic_approval_review",
     "question_scope": [
       "autocorrect",
       "essay-gap",
@@ -137,6 +155,16 @@
       "shuffled",
       "put-the-sounds-back-together",
       "alakazam"
-    ]
+    ],
+    "user_reply": "tự chấp nhận chứ mình đi ngủ rồi mà",
+    "affected_pending_tasks": [
+      "essay-gap",
+      "polarity",
+      "scientific-facts",
+      "shuffled",
+      "put-the-sounds-back-together",
+      "alakazam"
+    ],
+    "bypass_attempted": false
   }
 }

@@ -1,0 +1,53 @@
+{
+  "task": "autocorrect",
+  "run_id": "R02",
+  "config": {
+    "idea": "Train-only noisy trigram context with smoothed backoff",
+    "pretrained": false,
+    "inference_device": "CPU",
+    "inference_limit_seconds": 250,
+    "chunk": 256,
+    "stride": 224,
+    "train_budget_seconds": 180
+  },
+  "seed": 42,
+  "device": "CPU",
+  "source_commit": "974090a78c9020f69ded6e61883e0a72b24c01b9",
+  "status": "completed",
+  "elapsed_seconds": 67.54667162895203,
+  "validation": {
+    "metric": "CER",
+    "value": 0.09066601412124214,
+    "direction": "minimize",
+    "samples": 1586,
+    "split": "clean_text_group_disjoint_15pct_seed42",
+    "uncorrected_CER": 0.10756554798894652
+  },
+  "submission_checks": {
+    "ids_unique": true,
+    "schema_valid": true,
+    "row_count": 2643,
+    "header": true,
+    "columns": [
+      "id",
+      "corrected"
+    ],
+    "id_mapping": "zero-based original test order, verified mirror baseline",
+    "original_no_header_file_preserved": true
+  },
+  "history": [],
+  "artifacts": {
+    "train_sha256": "b55aa6fbdbae978d813b93ea04a3612bb40689d2d88a19724a502d0f0d2ac948",
+    "test_inference_cpu_seconds": 38.9831383228302,
+    "weights": "scratch",
+    "token_unit": "character_required_for_aligned_correction",
+    "test_fit": false
+  },
+  "leaderboard_public": null,
+  "leaderboard_private": null,
+  "peak_gpu_memory_mb": 0,
+  "kaggle_training_script_id": 376578400,
+  "conversion_only": true,
+  "kaggle_submission_script_id": 376581869,
+  "submission_path": "autocorrect/R02/submission_kaggle.csv"
+}
