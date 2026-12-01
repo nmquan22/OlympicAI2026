@@ -11,7 +11,7 @@
       "title": "Autocorrect",
       "competition_slug": "autocorrect-aicc-round-1-2",
       "url": "https://www.kaggle.com/competitions/autocorrect-aicc-round-1-2",
-      "status": "R01_R03_scored_R04_R07_running",
+      "status": "seven_completed_seven_scored",
       "rules_accepted": true,
       "code_path": "code/autocorrect.py",
       "planned_configurations": [
@@ -56,25 +56,52 @@
         },
         {
           "run_id": "R04",
-          "status": "running_or_queued_in_batch"
+          "validation_CER": 0.056459105495506784,
+          "public_CER": 0.0567,
+          "private_CER": 0.0565,
+          "cpu_inference_seconds": 12.201718091964722,
+          "training_script_id": 376584638,
+          "submission_script_id": 376584638,
+          "status": "Complete (after deadline)"
         },
         {
           "run_id": "R05",
-          "status": "running_or_queued_in_batch"
+          "validation_CER": 0.06808555507145174,
+          "public_CER": 0.0681,
+          "private_CER": 0.0684,
+          "cpu_inference_seconds": 12.080080270767212,
+          "training_script_id": 376584638,
+          "submission_script_id": 376584638,
+          "status": "Complete (after deadline)"
         },
         {
           "run_id": "R06",
-          "status": "running_or_queued_in_batch"
+          "validation_CER": 0.0540816915250663,
+          "public_CER": 0.0539,
+          "private_CER": 0.054,
+          "cpu_inference_seconds": 20.08152723312378,
+          "training_script_id": 376584638,
+          "submission_script_id": 376584638,
+          "status": "Complete (after deadline)"
         },
         {
           "run_id": "R07",
-          "status": "running_or_queued_in_batch"
+          "validation_CER": 0.05307502083967476,
+          "public_CER": 0.0533,
+          "private_CER": 0.0531,
+          "cpu_inference_seconds": 43.03234148025513,
+          "training_script_id": 376584638,
+          "submission_script_id": 376584638,
+          "status": "Complete (after deadline)"
         }
       ],
       "training_script_id": 376578400,
       "conversion_script_id": 376581869,
       "advanced_script_version_id": 376584638,
-      "advanced_source_commit": "a33bab91ab1d631f606b5ca60d114eb740a73032"
+      "advanced_source_commit": "a33bab91ab1d631f606b5ca60d114eb740a73032",
+      "best_by_validation": "R07",
+      "best_validation_CER": 0.05307502083967476,
+      "best_public_CER": 0.0533
     },
     {
       "id": "essay-gap",
@@ -218,5 +245,8 @@
       "alakazam"
     ],
     "bypass_attempted": false
-  }
+  },
+  "total_completed_configurations": 70,
+  "total_scored_submissions": 70,
+  "active_saved_versions_started_by_this_session": 0
 }

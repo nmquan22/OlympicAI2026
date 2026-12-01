@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "kind": "synthetic_algorithm_checks_not_competition_recovery",
+  "checks": [
+    "shuffled_line_path_1",
+    "shuffled_line_path_2",
+    "shuffled_line_path_14",
+    "shuffled_line_path_77",
+    "anchor_index_to_original_position"
+  ],
+  "uses_competition_model": false
+}

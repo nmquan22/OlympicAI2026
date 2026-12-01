@@ -1,5 +1,7 @@
 # NLP AICC · Học idea trước, đo kết quả sau
 
+**Tiến độ mới nhất: 70 cấu hình hoàn tất / 70 submissions được chấm.** [Autocorrect7 lượt + bài học](rounds/autocorrect/RESULTS.md), [các round còn lại và blocker](rounds/README.md), [audit ledger mới](rounds/AUDIT.json). Sáu bài gốc63 cấu hình được giữ trong ledger bên dưới; Autocorrect có cả statistical/CPU và neural/ensemble nên có ledger riêng, không gọi cả70 là70 lần train T4.
+
 Đọc [LEARNING_GUIDE.md](LEARNING_GUIDE.md) để nắm idea; [STATUS.md](STATUS.md) để xem số đã đo. Mỗi `runs/Rxx/LEARNED.md` có kết luận và giới hạn của thí nghiệm.
 
 Theo yêu cầu người dùng, ưu tiên 5 bài dưới đây trước hàng đợi AICC tổng quát. Sáu bài hiện có **63 cấu hình T4 đã train, 63 submissions có điểm**. Vòng tiếp tục 01/12 thêm năm cấu hình, [kết quả và log đầy đủ](continuation_2026_12_01/RESULTS.md); cả năm output mới đã được chấm. Tally đã hoàn tất và nộp đủ 7 lượt; R07 dẫn public F1 0.38386, R06 dẫn validation 0.571429. [Báo cáo Tally](tally/RESULTS.md). Chi tiết ở [SUMMARY.md](SUMMARY.md), [bảng metric](EXPERIMENTS.csv), [cấu hình đã chọn](BEST_CONFIGS.json) và [audit](AUDIT.json). Lượt lỗi/chạy lặp không tính thêm. Bỏ qua các baseline thấp đã hiểu; chúng chỉ được phân tích từ code và số nguồn.
@@ -30,4 +32,4 @@ Dự đoán mốc kiểm tra từ dữ liệu thật: `python tools/nlp_eta.py -
 
 ## Bài thứ sáu đã hoàn tất: Tally
 
-Đã chạy và nộp đủ **7 cấu hình T4**, mỗi output có điểm và bằng chứng. R07 dẫn public **0.38386**; R06 dẫn fixed validation **0.571429** nhưng public chỉ 0.34627. Mười câu validation chưa đủ đại diện. [Bảng kết quả, lỗi và bài học](tally/RESULTS.md), [năm paper](tally/RESEARCH.md), [trạng thái](tally/STATE.json). Toàn workflow sáu bài hiện **63 cấu hình đã train / 63 submissions có điểm**, audit pass; [năm lượt tiếp tục](continuation_2026_12_01/RESULTS.md) chưa nộp. Không còn job Tally hoặc cấu hình tiếp theo trong batch này.
+Đã chạy và nộp đủ **7 cấu hình T4**, mỗi output có điểm và bằng chứng. R07 dẫn public **0.38386**; R06 dẫn fixed validation **0.571429** nhưng public chỉ 0.34627. Mười câu validation chưa đủ đại diện. [Bảng kết quả, lỗi và bài học](tally/RESULTS.md), [năm paper](tally/RESEARCH.md), [trạng thái](tally/STATE.json). Toàn workflow sáu bài hiện **63 cấu hình đã train / 63 submissions có điểm**, audit pass; [năm lượt tiếp tục](continuation_2026_12_01/RESULTS.md) đã nộp và có điểm. Không còn job Tally hoặc cấu hình tiếp theo trong batch này.

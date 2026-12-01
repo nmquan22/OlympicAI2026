@@ -1,9 +1,10 @@
 {
   "status": "passed",
-  "completed_configurations": 3,
-  "scored_submissions": 3,
+  "completed_configurations": 7,
+  "scored_submissions": 7,
   "previous_completed_configurations": 63,
-  "total_completed_configurations": 66,
+  "total_completed_configurations": 70,
+  "total_scored_submissions": 70,
   "prepared_or_running_excluded": true,
   "runs": [
     {
@@ -25,6 +26,34 @@
       "run_id": "R03",
       "device": "Tesla T4",
       "validation": 0.06781598219028463,
+      "scored": true
+    },
+    {
+      "task": "autocorrect",
+      "run_id": "R04",
+      "device": "Tesla T4",
+      "validation": 0.056459105495506784,
+      "scored": true
+    },
+    {
+      "task": "autocorrect",
+      "run_id": "R05",
+      "device": "Tesla T4",
+      "validation": 0.06808555507145174,
+      "scored": true
+    },
+    {
+      "task": "autocorrect",
+      "run_id": "R06",
+      "device": "Tesla T4",
+      "validation": 0.0540816915250663,
+      "scored": true
+    },
+    {
+      "task": "autocorrect",
+      "run_id": "R07",
+      "device": "Tesla T4",
+      "validation": 0.05307502083967476,
       "scored": true
     }
   ],

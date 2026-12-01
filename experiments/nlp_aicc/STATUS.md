@@ -1,5 +1,7 @@
 # Tiến độ thực nghiệm NLP
 
+**Tổng mới nhất: 70 cấu hình hoàn tất, 70 submissions có điểm** — ledger sáu bài gốc63 và Autocorrect7. Autocorrect R07 validation CER0.053075, public0.0533; toàn bộ7 output đã Complete. [Kết quả/failure analysis](rounds/autocorrect/RESULTS.md), [queue các round còn lại](rounds/QUEUE.json), [audit ledger mới](rounds/AUDIT.json). Các round mới còn vướng bước điều khoản; không có job do phiên tiếp tục này khởi chạy còn active.
+
 **63 thí nghiệm T4 thành công đã lưu bằng chứng; mục tiêu tối thiểu 42 (7/bài).** Số thí nghiệm khác số Saved Version; lượt lỗi không được tính. Tối đa hai Saved Version đang chạy.
 
 | Bài | Đã hoàn tất | Tốt nhất trong điều kiện đã chạy |

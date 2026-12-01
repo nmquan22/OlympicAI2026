@@ -1,0 +1,113 @@
+{
+  "run_id": "R07",
+  "aligned_character_counts": {
+    "characters": 1005294,
+    "original_errors": 121882,
+    "fixed_original_errors": 70024,
+    "introduced_errors": 3838,
+    "remaining_errors": 55696
+  },
+  "common_prediction_truth_errors": [
+    [
+      "i",
+      "o",
+      1141
+    ],
+    [
+      "o",
+      "i",
+      951
+    ],
+    [
+      "e",
+      "r",
+      785
+    ],
+    [
+      "t",
+      "r",
+      711
+    ],
+    [
+      "u",
+      "i",
+      659
+    ],
+    [
+      "r",
+      "e",
+      652
+    ],
+    [
+      "r",
+      "t",
+      612
+    ],
+    [
+      "e",
+      "a",
+      587
+    ],
+    [
+      "s",
+      "e",
+      543
+    ],
+    [
+      "e",
+      "s",
+      541
+    ],
+    [
+      "a",
+      "s",
+      518
+    ],
+    [
+      "n",
+      "m",
+      517
+    ],
+    [
+      "i",
+      "u",
+      506
+    ],
+    [
+      "s",
+      "S",
+      493
+    ],
+    [
+      "a",
+      "e",
+      486
+    ],
+    [
+      "s",
+      "a",
+      477
+    ],
+    [
+      "d",
+      "r",
+      465
+    ],
+    [
+      "s",
+      "d",
+      454
+    ],
+    [
+      "d",
+      "s",
+      440
+    ],
+    [
+      "g",
+      "t",
+      436
+    ]
+  ],
+  "note": "Aligned character errors differ from Levenshtein CER; CER is the selection metric."
+}

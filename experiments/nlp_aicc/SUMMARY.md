@@ -1,5 +1,7 @@
 # Kết quả thực nghiệm NLP AICC
 
+**Cập nhật cuối 01/12/2026: 70 cấu hình hoàn tất, 70 submissions được chấm.** Autocorrect thêm7 cấu hình; ensemble R07 public CER0.0533, validation0.053075, CPU inference43.03s. [Bảng7 lượt và failure analysis](rounds/autocorrect/RESULTS.md). Pipeline đã chuẩn bị cho Essay Gap/Polarity/Scientific Facts/Shuffled/Sounds/Alakazam; code chuẩn bị chưa được tính là đã chạy. Bước terms Essay Gap bị automatic approval review từ chối; các round mới khác chưa được chấp nhận.
+
 **Cập nhật 01/12/2026: 63 cấu hình đã train, 63 submissions có điểm. Năm lượt mới hoàn tất: Lost best validation MAE14.63156; Moment best validation accuracy0.694995. Cả năm lượt mới đã được chấm. [Bảng so sánh, full notebook và bài học](continuation_2026_12_01/RESULTS.md). Các snapshot bên dưới giữ lại để đọc lịch sử.**
 
 **Cập nhật 28/11/2026: sáu bài đã hoàn tất 58 cấu hình và 58 submissions có điểm; Tally đủ 7/7. [Bảng kết quả và bài học Tally](tally/RESULTS.md). Các phần ghi 51/52/54/56 bên dưới là snapshot lịch sử.**

@@ -1,0 +1,101 @@
+{
+  "task": "autocorrect",
+  "run_id": "R07",
+  "config": {
+    "idea": "ensemble",
+    "pretrained": false,
+    "embedding_dim": 64,
+    "gru_hidden_per_direction": 64,
+    "convolution_dilations": [
+      1,
+      2,
+      4,
+      8,
+      4,
+      1
+    ],
+    "chunk": 256,
+    "inference_stride": 160,
+    "inference_margin_chars": 48,
+    "max_epochs": 64,
+    "patience": 8,
+    "train_budget_seconds": 240,
+    "lr": 0.0015,
+    "inference_device": "CPU",
+    "inference_limit_seconds": 250,
+    "split": "clean_text_group_disjoint_15pct_seed42",
+    "rationale": "R03 still improved at epoch16; local ambiguity and false corrections need longer context and conservative decoding",
+    "ensemble_runs": [
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "ensemble_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "copy_margin_candidates": [
+      0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "calibration_uses_validation": true,
+    "selected_copy_margin": 0
+  },
+  "seed": 42,
+  "device": "Tesla T4",
+  "source_commit": "a33bab91ab1d631f606b5ca60d114eb740a73032",
+  "status": "completed",
+  "elapsed_seconds": 47.45650887489319,
+  "validation": {
+    "metric": "CER",
+    "value": 0.05307502083967476,
+    "direction": "minimize",
+    "samples": 1586,
+    "split": "clean_text_group_disjoint_15pct_seed42",
+    "uncorrected_CER": 0.10756554798894652
+  },
+  "submission_checks": {
+    "ids_unique": true,
+    "schema_valid": true,
+    "row_count": 2643,
+    "header": true,
+    "order_preserved": true,
+    "all_character_positions_covered": true
+  },
+  "history": [
+    {
+      "copy_margin": 0,
+      "validation_CER": 0.05307502083967476
+    },
+    {
+      "copy_margin": 0.1,
+      "validation_CER": 0.05505155705694056
+    },
+    {
+      "copy_margin": 0.2,
+      "validation_CER": 0.05753043388302327
+    },
+    {
+      "copy_margin": 0.3,
+      "validation_CER": 0.060553430140834426
+    }
+  ],
+  "artifacts": {
+    "train_sha256": "b55aa6fbdbae978d813b93ea04a3612bb40689d2d88a19724a502d0f0d2ac948",
+    "test_inference_cpu_seconds": 43.03234148025513,
+    "weights": "scratch",
+    "test_fit": false,
+    "ensemble": true,
+    "calibrated_on_validation": true
+  },
+  "leaderboard_public": 0.0533,
+  "leaderboard_private": 0.0531,
+  "peak_gpu_memory_mb": 167.16845703125,
+  "kaggle_training_script_id": 376584638,
+  "kaggle_submission_script_id": 376584638,
+  "submission_path": "autocorrect/R07/submission.csv",
+  "submission_status": "Complete (after deadline)"
+}

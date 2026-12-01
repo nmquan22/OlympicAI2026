@@ -32,6 +32,46 @@
       "training_script_id": 376578400,
       "submission_script_id": 376581869,
       "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R04",
+      "validation_CER": 0.056459105495506784,
+      "public_CER": 0.0567,
+      "private_CER": 0.0565,
+      "cpu_inference_seconds": 12.201718091964722,
+      "training_script_id": 376584638,
+      "submission_script_id": 376584638,
+      "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R05",
+      "validation_CER": 0.06808555507145174,
+      "public_CER": 0.0681,
+      "private_CER": 0.0684,
+      "cpu_inference_seconds": 12.080080270767212,
+      "training_script_id": 376584638,
+      "submission_script_id": 376584638,
+      "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R06",
+      "validation_CER": 0.0540816915250663,
+      "public_CER": 0.0539,
+      "private_CER": 0.054,
+      "cpu_inference_seconds": 20.08152723312378,
+      "training_script_id": 376584638,
+      "submission_script_id": 376584638,
+      "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R07",
+      "validation_CER": 0.05307502083967476,
+      "public_CER": 0.0533,
+      "private_CER": 0.0531,
+      "cpu_inference_seconds": 43.03234148025513,
+      "training_script_id": 376584638,
+      "submission_script_id": 376584638,
+      "status": "Complete (after deadline)"
     }
   ],
   "failed_attempts": [
@@ -42,5 +82,6 @@
       "resolution": "conversion-only V2 adds zero-based id, corrected header; original predictions unchanged"
     }
   ],
-  "selection_policy": "validation CER only; private scores recorded, never used to select/tune"
+  "selection_policy": "validation CER only; private scores recorded, never used to select/tune",
+  "all_seven_scored": true
 }

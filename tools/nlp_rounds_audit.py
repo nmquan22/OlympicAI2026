@@ -61,6 +61,7 @@ def main():
     result=dict(status='passed' if not errors else 'failed',completed_configurations=len(completed),scored_submissions=sum(r['scored'] for r in completed),
                 previous_completed_configurations=queue['previous_completed_configurations'],
                 total_completed_configurations=queue['previous_completed_configurations']+len(completed),
+                total_scored_submissions=queue['previous_scored_submissions']+sum(r['scored'] for r in completed),
                 prepared_or_running_excluded=True,runs=completed,errors=errors)
     (BASE/'AUDIT.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='runs'}))
