@@ -1,0 +1,13 @@
+{
+  "kind": "synthetic_algorithm_canaries_not_training",
+  "status": "passed",
+  "checks": [
+    "greedy_acyclic",
+    "assignment_cycle_cut",
+    "feature_dimension_and_finite",
+    "empty_candidate_page",
+    "link_F1_excludes_none",
+    "cycle_detection"
+  ],
+  "uses_competition_data": false
+}

@@ -67,7 +67,7 @@ def file_hash(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def run_remaining(task,runs,source_commit):
     from urllib.request import urlopen
-    modules={'autocorrect':'autocorrect','essay-gap':'essay_gap','polarity':'pair_tasks','scientific-facts':'pair_tasks'}
+    modules={'autocorrect':'autocorrect','essay-gap':'essay_gap','polarity':'pair_tasks','scientific-facts':'pair_tasks','shuffled':'shuffled','put-the-sounds-back-together':'sounds','alakazam':'alakazam'}
     base=f'https://raw.githubusercontent.com/nmquan22/OlympicAI2026/{source_commit}/experiments/nlp_aicc/rounds/code/'
     sources={name:urlopen(base+name+'.py').read().decode() for name in ['core',modules[task]]}
     reports=[]

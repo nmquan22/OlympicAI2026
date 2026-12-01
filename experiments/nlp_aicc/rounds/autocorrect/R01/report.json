@@ -43,11 +43,12 @@
     "token_unit": "character_required_for_aligned_correction",
     "test_fit": false
   },
-  "leaderboard_public": null,
-  "leaderboard_private": null,
+  "leaderboard_public": 0.108,
+  "leaderboard_private": 0.1076,
   "peak_gpu_memory_mb": 0,
   "kaggle_training_script_id": 376578400,
   "conversion_only": true,
   "kaggle_submission_script_id": 376581869,
-  "submission_path": "autocorrect/R01/submission_kaggle.csv"
+  "submission_path": "autocorrect/R01/submission_kaggle.csv",
+  "submission_status": "Complete (after deadline)"
 }

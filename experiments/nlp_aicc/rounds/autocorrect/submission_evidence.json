@@ -1,0 +1,46 @@
+{
+  "observed_date_local": "2026-12-01",
+  "url": "https://www.kaggle.com/competitions/autocorrect-aicc-round-1-2/submissions",
+  "observed_via": "signed-in Kaggle Submissions accessibility tree",
+  "scored": [
+    {
+      "run_id": "R01",
+      "validation_CER": 0.10701347068618733,
+      "public_CER": 0.108,
+      "private_CER": 0.1076,
+      "cpu_inference_seconds": 5.714488744735718,
+      "training_script_id": 376578400,
+      "submission_script_id": 376581869,
+      "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R02",
+      "validation_CER": 0.09066601412124214,
+      "public_CER": 0.0915,
+      "private_CER": 0.0912,
+      "cpu_inference_seconds": 38.9831383228302,
+      "training_script_id": 376578400,
+      "submission_script_id": 376581869,
+      "status": "Complete (after deadline)"
+    },
+    {
+      "run_id": "R03",
+      "validation_CER": 0.06781598219028463,
+      "public_CER": 0.0683,
+      "private_CER": 0.0681,
+      "cpu_inference_seconds": 8.842118978500366,
+      "training_script_id": 376578400,
+      "submission_script_id": 376581869,
+      "status": "Complete (after deadline)"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "run_id": "R03",
+      "script_version_id": 376578400,
+      "error": "ID column id not found in submission",
+      "resolution": "conversion-only V2 adds zero-based id, corrected header; original predictions unchanged"
+    }
+  ],
+  "selection_policy": "validation CER only; private scores recorded, never used to select/tune"
+}

@@ -11,33 +11,70 @@
       "title": "Autocorrect",
       "competition_slug": "autocorrect-aicc-round-1-2",
       "url": "https://www.kaggle.com/competitions/autocorrect-aicc-round-1-2",
-      "status": "three_completed_three_submitted_scoring",
+      "status": "R01_R03_scored_R04_R07_running",
       "rules_accepted": true,
       "code_path": "code/autocorrect.py",
       "planned_configurations": [
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
       "runs": [
         {
           "run_id": "R01",
-          "status": "completed",
-          "submission_status": "pending_or_scored"
+          "validation_CER": 0.10701347068618733,
+          "public_CER": 0.108,
+          "private_CER": 0.1076,
+          "cpu_inference_seconds": 5.714488744735718,
+          "training_script_id": 376578400,
+          "submission_script_id": 376581869,
+          "status": "Complete (after deadline)"
         },
         {
           "run_id": "R02",
-          "status": "completed",
-          "submission_status": "pending_or_scored"
+          "validation_CER": 0.09066601412124214,
+          "public_CER": 0.0915,
+          "private_CER": 0.0912,
+          "cpu_inference_seconds": 38.9831383228302,
+          "training_script_id": 376578400,
+          "submission_script_id": 376581869,
+          "status": "Complete (after deadline)"
         },
         {
           "run_id": "R03",
-          "status": "completed",
-          "submission_status": "pending_or_scored"
+          "validation_CER": 0.06781598219028463,
+          "public_CER": 0.0683,
+          "private_CER": 0.0681,
+          "cpu_inference_seconds": 8.842118978500366,
+          "training_script_id": 376578400,
+          "submission_script_id": 376581869,
+          "status": "Complete (after deadline)"
+        },
+        {
+          "run_id": "R04",
+          "status": "running_or_queued_in_batch"
+        },
+        {
+          "run_id": "R05",
+          "status": "running_or_queued_in_batch"
+        },
+        {
+          "run_id": "R06",
+          "status": "running_or_queued_in_batch"
+        },
+        {
+          "run_id": "R07",
+          "status": "running_or_queued_in_batch"
         }
       ],
       "training_script_id": 376578400,
-      "conversion_script_id": 376581869
+      "conversion_script_id": 376581869,
+      "advanced_script_version_id": 376584638,
+      "advanced_source_commit": "a33bab91ab1d631f606b5ca60d114eb740a73032"
     },
     {
       "id": "essay-gap",
@@ -69,7 +106,8 @@
         2,
         3
       ],
-      "runs": []
+      "runs": [],
+      "research_path": "research/polarity.md"
     },
     {
       "id": "scientific-facts",
@@ -85,7 +123,8 @@
         2,
         3
       ],
-      "runs": []
+      "runs": [],
+      "research_path": "research/scientific_facts.md"
     },
     {
       "id": "archivists-cards",
@@ -103,11 +142,16 @@
       "title": "Shuffled",
       "competition_slug": "shuffled-aicc-round-9",
       "url": "https://www.kaggle.com/competitions/shuffled-aicc-round-9",
-      "status": "queued_statement_review",
+      "status": "source_prepared_awaiting_terms",
       "rules_accepted": false,
-      "code_path": null,
-      "planned_configurations": [],
-      "runs": []
+      "code_path": "code/shuffled.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
+      "runs": [],
+      "research_path": "research/shuffled.md"
     },
     {
       "id": "put-the-sounds-back-together",
@@ -115,12 +159,17 @@
       "title": "Put the Sounds Back Together",
       "competition_slug": "put-the-sounds-back-together-aicc-round-12",
       "url": "https://www.kaggle.com/competitions/put-the-sounds-back-together-aicc-round-12",
-      "status": "statement_and_baseline_reviewed_awaiting_terms",
+      "status": "source_prepared_awaiting_terms_data_preflight",
       "rules_accepted": false,
-      "code_path": null,
-      "planned_configurations": [],
+      "code_path": "code/sounds.py",
+      "planned_configurations": [
+        1,
+        2,
+        3
+      ],
       "runs": [],
-      "research_path": "research/round12_review.md"
+      "research_path": "research/round12_review.md",
+      "synthetic_checks": "checks/sounds_evidence.json"
     },
     {
       "id": "alakazam",
@@ -128,12 +177,15 @@
       "title": "Alakazam",
       "competition_slug": "alakazam-aicc-round-12",
       "url": "https://www.kaggle.com/competitions/alakazam-aicc-round-12",
-      "status": "statement_and_baseline_reviewed_awaiting_terms",
+      "status": "baseline_source_prepared_directional_variants_need_option_syntax",
       "rules_accepted": false,
-      "code_path": null,
-      "planned_configurations": [],
+      "code_path": "code/alakazam.py",
+      "planned_configurations": [
+        1
+      ],
       "runs": [],
-      "research_path": "research/round12_review.md"
+      "research_path": "research/round12_review.md",
+      "data_access_observed": "Kaggle data explorer says Join the competition to view data; no data downloaded"
     }
   ],
   "architecture_checks": {

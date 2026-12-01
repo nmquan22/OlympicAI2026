@@ -1,22 +1,24 @@
 # Các round NLP còn lại
 
-Phạm vi tiếp tục theo mạch luyện NLP: tất cả bài NLP và bài kết hợp CV–NLP còn lại trong danh mục AICC chính thức Round0–12. Không tính lại sáu bài đã có63 cấu hình và63 submissions được chấm. Chưa mở rộng sang mọi bài CV/ML/audio của39 task.
+Tiếp tục tất cả bài NLP và CV–NLP còn lại trong danh mục AICC chính thức Round 0–12. Sáu bài trước đã có **63 cấu hình hoàn tất, 63 submissions được chấm**. Các số ở đây tách code chuẩn bị khỏi kết quả thực chạy.
 
-| Round | Bài | Nơi chạy | Trạng thái ban đầu | Hướng đọc/triển khai |
-|---|---|---|---|---|
-| 1 | Autocorrect | Kaggle `autocorrect-aicc-round-1-2` | Code R01–R03 sẵn; cần chấp nhận terms để attach data | Confusion channel → noisy trigram backoff → scratch CharCNN; full-length CPU inference <250s |
-| 2 | Essay Gap | Kaggle `essay-gap-aicc-round-2` | Code R01–R03 sẵn, chưa train | Shared candidate scorer → BiGRU → segmented scratch Transformer; group split theo before/after |
-| 7 | Polarity | Kaggle `polarity-aicc-round-7` | Đã đọc reference, chưa train | Tách synonym/antonym; đánh giá pair/word overlap; chưa tự ý tải BERT-large chỉ vì reference dùng |
-| 7 | Scientific Facts | Kaggle `scientific-facts-aicc-round-7` | Đã đọc reference, chưa train | Claim–evidence NLI; group split theo claim; macroF1; exact output datapointID,answer |
-| 8 | Archivist's Cards | Nitro AI Judge | Đã đọc reference; chưa có Kaggle mirror được xác minh | Region–text late interaction, multiscale, symmetric coverage; giữ điều kiện pretrained riêng |
-| 9 | Shuffled | Kaggle `shuffled-aicc-round-9` | Đã đọc reference, chưa chạy | Phục hồi positional embeddings của CLIP bị tráo bằng graph/spectral/assignment; model bị tráo là input bắt buộc |
-| 12 | Put the Sounds Back Together | Kaggle `put-the-sounds-back-together-aicc-round-12` | Đã đọc full statement và baseline; chờ dữ liệu/terms | [Phân tích cấu trúc và hướng phát triển](research/round12_review.md) |
-| 12 | Alakazam | Kaggle `alakazam-aicc-round-12` | Đã đọc full statement và baseline; chờ dữ liệu/terms | [Phân tích cấu trúc và hướng phát triển](research/round12_review.md) |
+| Round | Bài | Trạng thái | Pipeline |
+|---|---|---|---|
+| 1 | Autocorrect | R01–R03 hoàn tất và chấm; R04–R07 đang chạy trong V3 | Character channel → trigram → CharCNN → long CNN/BiGRU/hybrid → conservative ensemble |
+| 2 | Essay Gap | R01–R03 code sẵn, data access chưa hoàn tất | Shared candidate scorer → BiGRU → segmented scratch Transformer |
+| 7 | Polarity | R01–R03 code sẵn; đã đọc5 primary papers | Char TFIDF → BPE mean pair → symmetric BiGRU; kiểm tra unseen words |
+| 7 | Scientific Facts | R01–R03 code sẵn; đã đọc5 primary papers | Pair TFIDF → shared BiGRU → segmented Transformer; claim-group split |
+| 8 | Archivist's Cards | Đã đọc reference; chưa xác minh được data route/mirror | Multiscale region–text late interaction |
+| 9 | Shuffled | R01–R03 code sẵn, chưa chạy data | Provided shuffled CLIP → spectral grid/path → assignment → anchor orientation |
+| 12 | Put the Sounds Back Together | R01–R03 code sẵn;6 synthetic algorithm checks pass; chưa train | Directed pair logistic/CatBoost → greedy/assignment + dummy none + cycle cuts |
+| 12 | Alakazam | CLIP baseline code sẵn; direction-aware variant cần đọc cú pháp option thật | Map sampleID đúng folder, CLIP API compatibility; không bịa validation accuracy |
 
-Nguồn danh mục: [AICC past contests](https://aicc-official.org/contests); code tham khảo [official MIT solutions](https://github.com/AI-Community-Contest/solutions). Các slug được lấy từ metadata công khai của trang chính thức, không suy đoán từ tên bài.
+[Autocorrect scores](autocorrect/SCORES.csv), [executed training](autocorrect/executed_v1.ipynb), [conversion-only evidence](autocorrect/executed_conversion_v2.ipynb), [queue](QUEUE.json), [audit](AUDIT.json). Chạy `python tools/nlp_rounds_audit.py` để đối chiếu report với output notebook đã execute.
 
-Tối đa hai saved versions cùng lúc. Khi một batch đang train, đọc task tiếp theo và chuẩn bị code. Không tạo job trùng để lấp quota, không dừng job của người dùng. Nếu thiếu terms/data/access thì ghi đúng blocker; code chuẩn bị không được tính là experiment hoàn tất. Các lượt mới có prefix `AICC_NEW_RESULT`, ledger riêng, vì Autocorrect có điều kiện inference CPU và định dạng CSV không header; không ép mọi task vào schema T4 cũ.
+Autocorrect mirror dùng **id,corrected có header**, id zero-based theo baseline của mirror. Đề gốc dùng CSV không header: lần nộp V1 bị lỗi ID column; V2 chỉ đổi schema từ dự đoán có sẵn, không train lại. Cả3 submissions V2 đã Complete. Training source974090a; advanced sourcea33bab9; V1 script376578400, V2 script376581869, V3 script376584638.
 
-Năm submission chờ từ lượt trước đã được người dùng cho phép nộp và được Kaggle chấm Complete. [Kết quả](../continuation_2026_12_01/RESULTS.md). New-round terms: Autocorrect hiện ở hộp I Understand and Accept; đã gửi xác nhận gộp cho bảy cuộc thi Kaggle mới, chưa bấm khi chưa có câu trả lời tại bước tham gia.
+Người dùng đã trả lời yêu cầu chấp nhận gộp: “tự chấp nhận chứ mình đi ngủ rồi mà”. Bước Autocorrect thành công. Bước I Understand and Accept của Essay Gap bị **automatic approval review từ chối**, với lý do điều khoản ràng buộc cần xác nhận tại thời điểm hành động, chấp thuận bao quát trước đó không đủ. Không thử đường vòng. Các cuộc thi mới khác vẫn rules_accepted=false; việc nộp các kết quả đã được cấp quyền vẫn tiếp tục.
 
-Kiểm tra trước train đã hoàn tất: **9 canary pass** trên Kaggle CPU, runtime41.1s. [Bằng chứng](checks/evidence.json), [notebook execute](checks/executed.ipynb). Đây là kiểm tra kiến trúc, không tính là training trên bài mới.
+Tối đa2 saved versions cùng lúc; không dừng job của người dùng. Khi training chạy, nghiên cứu/chuẩn bị task khác. Không tính code chuẩn bị, canary hoặc job đang chạy là kết quả hoàn tất. Có9 architecture canaries pass trên Kaggle CPU và6 synthetic decoder canaries pass; xem checks/. Các task thống kê/structure recovery được phép CPU; model train từ đầu là mặc định. Chỉ dùng pretrained khi chính đề cho phép/chỉ định, như shuffled CLIP hoặc Alakazam CLIP. Không dùng private scores để chọn/tune.
+
+Nguồn: [AICC official contests](https://aicc-official.org/contests), [official MIT solutions](https://github.com/AI-Community-Contest/solutions). Attribution/license cho Shuffled nằm trong research/AICC_SOLUTIONS_LICENSE.txt. Research5-paper cho từng bài nằm trong research/.
